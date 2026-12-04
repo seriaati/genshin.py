@@ -139,6 +139,14 @@ def hsr_uid():
 
 
 @pytest.fixture(scope="session")
+def planet_uid() -> int:
+    if not os.environ.get("PLANET_UID"):
+        pytest.skip("No Petit Planet UID set")
+
+    return int(os.environ["PLANET_UID"])
+
+
+@pytest.fixture(scope="session")
 async def honkai_client(honkai_cookies: typing.Mapping[str, str], cache: genshin.Cache, honkai_uid: int):
     return genshin.Client(honkai_cookies, debug=True, game=genshin.Game.HONKAI, cache=cache, uid=honkai_uid)
 
@@ -154,8 +162,8 @@ async def hsr_client(hsr_cookies: typing.Mapping[str, str], cache: genshin.Cache
 
 
 @pytest.fixture(scope="session")
-async def planet_client(planet_cookies: typing.Mapping[str, str], cache: genshin.Cache):
-    return genshin.Client(planet_cookies, debug=True, game=genshin.Game.PETIT_PLANET, cache=cache)
+async def planet_client(planet_cookies: typing.Mapping[str, str], cache: genshin.Cache, planet_uid: int):
+    return genshin.Client(planet_cookies, debug=True, game=genshin.Game.PETIT_PLANET, cache=cache, uid=planet_uid)
 
 
 @pytest.fixture(scope="session")
