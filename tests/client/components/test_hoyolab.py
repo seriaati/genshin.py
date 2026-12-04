@@ -69,6 +69,15 @@ async def test_starrail_redeem_code(lclient: genshin.Client):
         pytest.skip("No star rail account.")
 
 
+async def test_planet_redeem_code(planet_client: genshin.Client):
+    try:
+        await planet_client.redeem_code("CUPTPL1204")
+    except genshin.InvalidCookies:
+        pytest.skip("Cookie token expired.")
+    except genshin.RedemptionException as e:
+        pytest.skip(f"Redemption code is inconsistent: {e}")
+
+
 async def test_get_accompany_characters(client: genshin.Client):
     characters = await client.get_accompany_characters()
 

@@ -241,5 +241,11 @@ SERVER_TIMEZONES: typing.Final[dict[int, typing.Tuple[str, ...]]] = {
     1: ("os_euro", "prod_official_eur", "prod_gf_eu"),
 }
 
-CODE_SUPPORTED_GAMES = {types.Game.GENSHIN, types.Game.ZZZ, types.Game.STARRAIL, types.Game.TOT}
+CODE_SUPPORTED_GAMES = {
+    types.Game.GENSHIN,
+    types.Game.ZZZ,
+    types.Game.STARRAIL,
+    types.Game.TOT,
+    types.Game.PETIT_PLANET,
+}
 """Games that support redeeming codes."""

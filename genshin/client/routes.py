@@ -244,6 +244,7 @@ CODE_URL = GameRoute(
         hkrpg="https://public-operation-hkrpg.hoyoverse.com/common/apicdkey/api/webExchangeCdkeyRisk",
         nap="https://public-operation-nap.hoyoverse.com/common/apicdkey/api/webExchangeCdkeyRisk",
         tot="https://public-operation-common.hoyoverse.com/common/apicdkey/api/webExchangeCdkey",
+        hyg="https://hyg-sdk-os.hoyoverse.com/common/apicdkey/api/webExchangeCdkeyRisk",
     ),
     chinese=dict(),
 )

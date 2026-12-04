@@ -246,12 +246,13 @@ class HoyolabClient(base.BaseClient):
             warnings.warn(f"Failed to recognize server for game {game!r} and uid {uid!r}, fetching from API now.")
             region = await self._get_server_region(uid, game)
 
-        post_request_games = {types.Game.ZZZ, types.Game.STARRAIL}
+        post_request_games = {types.Game.ZZZ, types.Game.STARRAIL, types.Game.PETIT_PLANET}
         game_origins = {
             types.Game.GENSHIN: "https://genshin.hoyoverse.com",
             types.Game.ZZZ: "https://zenless.hoyoverse.com",
             types.Game.STARRAIL: "https://hsr.hoyoverse.com",
             types.Game.TOT: "https://tot.hoyoverse.com",
+            types.Game.PETIT_PLANET: "https://planet.hoyoverse.com",
         }
         headers = {
             "Origin": game_origins[game],
