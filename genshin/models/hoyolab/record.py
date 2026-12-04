@@ -294,13 +294,13 @@ class PlanetRecordCard(RecordCard):
         return int(self.data[0].value)
 
     @property
-    def neighbors(self) -> int:
+    def residents(self) -> int:
         return int(self.data[1].value)
 
     @property
-    def collection_progress(self) -> str:
+    def omnidex_progress(self) -> str:
         return self.data[2].value
 
     @property
-    def house_score(self) -> int:
+    def home_rating(self) -> int:
         return int(self.data[3].value)
