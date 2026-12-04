@@ -1,6 +1,6 @@
 """Battle chronicle component."""
 
-from . import genshin, honkai, starrail, zzz
+from . import genshin, honkai, planet, starrail, zzz
 
 __all__ = ["BattleChronicleClient"]
 
@@ -8,6 +8,7 @@ __all__ = ["BattleChronicleClient"]
 class BattleChronicleClient(
     genshin.GenshinBattleChronicleClient,
     honkai.HonkaiBattleChronicleClient,
+    planet.PlanetBattleChronicleClient,
     starrail.StarRailBattleChronicleClient,
     zzz.ZZZBattleChronicleClient,
 ):

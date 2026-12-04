@@ -127,6 +127,7 @@ nav:
               - reference/clients/chronicle/genshin.md
               - reference/clients/chronicle/hsr.md
               - reference/clients/chronicle/honkai.md
+              - reference/clients/chronicle/planet.md
               - reference/clients/chronicle/zzz.md
           - reference/clients/daily.md
           - reference/clients/diary.md
@@ -197,6 +198,8 @@ nav:
                   - reference/models/zzz/chronicle/month_info.md
                   - reference/models/zzz/chronicle/events.md
                   - reference/models/zzz/chronicle/gacha.md
+          - Petit Planet:
+              - reference/models/planet/chronicle.md
           - HoYoLAB:
               - reference/models/hoyolab/accompany.md
               - reference/models/hoyolab/announcements.md

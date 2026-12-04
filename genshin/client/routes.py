@@ -147,12 +147,14 @@ RECORD_URL = GameRoute(
         hkrpg="https://bbs-api-os.hoyolab.com/game_record/hkrpg/api",
         honkai3rd="https://bbs-api-os.hoyolab.com/game_record/honkai3rd/api",
         nap="https://sg-act-public-api.hoyolab.com/event/game_record_zzz/api/zzz",
+        hyg="https://sg-act-public-api.hoyolab.com/event/game_record_hyg/api/hyg",
     ),
     chinese=dict(
         genshin="https://api-takumi-record.mihoyo.com/game_record/app/genshin/api",
         hkrpg="https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api",
         honkai3rd="https://api-takumi-record.mihoyo.com/game_record/app/honkai3rd/api",
         nap="https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz",
+        hyg="https://api-takumi.mihoyo.com/event/game_record_hyg/api/hyg",
     ),
 )
 NAP_LEDGER_URL = Route("https://sg-public-api.hoyolab.com/event/nap_ledger")
