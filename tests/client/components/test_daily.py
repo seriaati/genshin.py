@@ -76,3 +76,15 @@ async def test_monthly_rewards(lclient: genshin.Client):
 async def test_claimed_rewards(lclient: genshin.Client):
     claimed = await lclient.claimed_rewards(limit=10).flatten()
     assert claimed[0].time <= datetime.datetime.now(genshin.constants.CN_TIMEZONE)
+
+
+async def test_resign_info(lclient: genshin.Client):
+    info = await lclient.get_resign_info()
+    assert info.monthly_limit >= info.resigns_this_month
+    assert info.missed_days >= 0
+
+
+async def test_daily_reward_tasks(lclient: genshin.Client):
+    tasks = await lclient.get_daily_reward_tasks()
+    for task in tasks:
+        assert task.name

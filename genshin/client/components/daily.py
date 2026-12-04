@@ -186,3 +186,108 @@ class DailyRewardClient(base.BaseClient):
             self.get_monthly_rewards(game=game, lang=lang),
         )
         return rewards[info.claimed_rewards - 1]
+
+    async def _get_resign_payload(
+        self,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> typing.Dict[str, typing.Any]:
+        """Build the JSON body the check-in page sends with make-up requests."""
+        game = game or self.default_game
+        if game is None:
+            raise RuntimeError("No default game set.")
+
+        payload: typing.Dict[str, typing.Any] = {
+            "act_id": routes.REWARD_URL.get_url(self.region, game).query["act_id"],
+        }
+        if self.region == types.Region.OVERSEAS:
+            payload["lang"] = lang or self.lang
+            # The luna pages (ZZZ, HSR, ...) also send the game account; the Genshin page doesn't.
+            if game is not types.Game.GENSHIN:
+                account = await self._get_account(game)
+                payload["uid"] = account.uid
+                payload["region"] = account.server
+
+        return payload
+
+    async def get_resign_info(
+        self,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> models.DailyRewardResignInfo:
+        """Get the make-up (resign) status of the daily check-in for the current month."""
+        data = await self.request_daily_reward("resign_info", game=game, lang=lang)
+        return models.DailyRewardResignInfo(**data)
+
+    async def get_daily_reward_tasks(
+        self,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> typing.Sequence[models.DailyRewardTask]:
+        """Get the tasks that give make-up cards for the daily check-in."""
+        data = await self.request_daily_reward("task/list", game=game, lang=lang)
+        return [models.DailyRewardTask(**i) for i in data["list"] if i.get("name")]
+
+    async def complete_daily_reward_task(
+        self,
+        task_id: int,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> None:
+        """Report a "visit a page" (``TT_JUMP``) make-up task as done."""
+        payload = await self._get_resign_payload(game=game, lang=lang)
+        await self.request_daily_reward(
+            "task/complete", method="POST", game=game, lang=lang, data=dict(payload, id=task_id)
+        )
+
+    async def claim_daily_reward_task(
+        self,
+        task_id: int,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> None:
+        """Claim the make-up card of a finished (``TT_Done``) task."""
+        payload = await self._get_resign_payload(game=game, lang=lang)
+        await self.request_daily_reward(
+            "task/award", method="POST", game=game, lang=lang, data=dict(payload, id=task_id)
+        )
+
+    async def resign_daily_reward(
+        self,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+        challenge: typing.Optional[typing.Mapping[str, str]] = None,
+    ) -> None:
+        """Make up one missed check-in day, spending a make-up card."""
+        payload = await self._get_resign_payload(game=game, lang=lang)
+        await self.request_daily_reward(
+            "resign", method="POST", game=game, lang=lang, challenge=challenge, data=payload
+        )
+
+    async def collect_resign_cards(
+        self,
+        *,
+        game: typing.Optional[types.Game] = None,
+        lang: typing.Optional[str] = None,
+    ) -> int:
+        """Finish every task that can be finished through the API and claim its make-up card.
+
+        Returns the number of cards claimed.
+        """
+        claimed = 0
+        for task in await self.get_daily_reward_tasks(game=game, lang=lang):
+            if task.status == models.DailyRewardTaskStatus.READY and task.type == models.DailyRewardTaskType.JUMP:
+                await self.complete_daily_reward_task(task.id, game=game, lang=lang)
+            elif task.status != models.DailyRewardTaskStatus.DONE:
+                continue
+
+            await self.claim_daily_reward_task(task.id, game=game, lang=lang)
+            claimed += 1
+
+        return claimed
