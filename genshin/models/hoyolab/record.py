@@ -48,6 +48,8 @@ class GenshinAccount(APIModel):
             return types.Game.ZZZ
         if "nxx" in self.game_biz:
             return types.Game.TOT
+        if "hyg" in self.game_biz:
+            return types.Game.PETIT_PLANET
 
         try:
             return types.Game(self.game_biz)
@@ -160,6 +162,8 @@ class RecordCard(GenshinAccount):
             cls = StarRailRecodeCard
         elif game_id == 8:
             cls = ZZZRecordCard
+        elif game_id == 10:
+            cls = PlanetRecordCard
 
         return super().__new__(cls)  # type: ignore
 
@@ -275,4 +279,28 @@ class ZZZRecordCard(RecordCard):
 
     @property
     def bangboo_obtained(self) -> int:
+        return int(self.data[3].value)
+
+
+class PlanetRecordCard(RecordCard):
+    """Petit Planet record card."""
+
+    @property
+    def game(self) -> types.Game:
+        return types.Game.PETIT_PLANET
+
+    @property
+    def days_active(self) -> int:
+        return int(self.data[0].value)
+
+    @property
+    def neighbors(self) -> int:
+        return int(self.data[1].value)
+
+    @property
+    def collection_progress(self) -> str:
+        return self.data[2].value
+
+    @property
+    def house_score(self) -> int:
         return int(self.data[3].value)

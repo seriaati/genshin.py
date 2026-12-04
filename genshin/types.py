@@ -42,6 +42,9 @@ class Game(str, enum.Enum):
     TOT = "tot"
     """Tears of Themis"""
 
+    PETIT_PLANET = "hyg"
+    """Petit Planet"""
+
 
 IDOr: typing_extensions.TypeAlias = typing.Union[int, UniqueT]
 """Allows partial objects."""

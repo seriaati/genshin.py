@@ -101,6 +101,21 @@ GAME_LANGS: typing.Final[typing.Dict[types.Game, typing.Tuple[types.Lang, ...]]]
         "th-th",
         "vi-vn",
     ),
+    types.Game.PETIT_PLANET: (
+        "zh-cn",
+        "zh-tw",
+        "de-de",
+        "en-us",
+        "es-es",
+        "fr-fr",
+        "id-id",
+        "ja-jp",
+        "ko-kr",
+        "pt-pt",
+        "ru-ru",
+        "th-th",
+        "vi-vn",
+    ),
     types.Game.TOT: (
         "zh-cn",
         "zh-tw",
@@ -187,12 +202,14 @@ GAME_BIZS = {
         types.Game.STARRAIL: "hkrpg_global",
         types.Game.HONKAI: "bh3_os",
         types.Game.ZZZ: "nap_global",
+        types.Game.PETIT_PLANET: "hyg_global",
     },
     types.Region.CHINESE: {
         types.Game.GENSHIN: "hk4e_cn",
         types.Game.STARRAIL: "hkrpg_cn",
         types.Game.HONKAI: "bh3_cn",
         types.Game.ZZZ: "nap_cn",
+        types.Game.PETIT_PLANET: "hyg_cn",
     },
 }
 
@@ -202,6 +219,7 @@ WEB_EVENT_GAME_IDS = {
     types.Game.HONKAI: 1,
     types.Game.ZZZ: 8,
     types.Game.TOT: 4,
+    types.Game.PETIT_PLANET: 10,
 }
 
 # Server names are from uid.py
