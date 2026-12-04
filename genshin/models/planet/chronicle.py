@@ -1,5 +1,7 @@
 """Petit Planet battle chronicle models."""
 
+import enum
+import logging
 import typing
 
 from genshin.models.model import Aliased, APIModel, Unique, UnixDateTime
@@ -11,9 +13,12 @@ __all__ = (
     "PlanetCodex",
     "PlanetCodexCategory",
     "PlanetCodexProgress",
+    "PlanetCodexType",
     "PlanetStats",
     "PlanetUser",
 )
+
+logger: logging.Logger = logging.getLogger(__name__)
 
 
 class PlanetUser(APIModel):
@@ -34,13 +39,31 @@ class PlanetUser(APIModel):
     last_login_time: UnixDateTime
 
 
+class PlanetCodexType(enum.IntEnum):
+    """Petit Planet codex category type."""
+
+    UNKNOWN = 0
+    CREATURES = 1
+    PLANTS = 2
+    DISHES = 3
+    FURNITURE = 4
+    CLOTHING = 5
+    MISCELLANEOUS = 6
+
+    @classmethod
+    def _missing_(cls, value: object) -> "PlanetCodexType":
+        logger.warning("Unknown %s: %r, please report to developer", cls.__name__, value)
+        return cls.UNKNOWN
+
+
 class PlanetCodexCategory(APIModel, Unique):
     """Collection progress of a single codex category."""
 
     id: int
+    # The API returns Chinese names regardless of language; use type for a stable category.
     name: str
     icon: str
-    type: int = Aliased("codex_type")
+    type: PlanetCodexType = Aliased("codex_type")
     collected: int = Aliased("cur")
     total: int
 
