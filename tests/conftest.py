@@ -33,6 +33,14 @@ def hsr_cookies() -> typing.Mapping[str, str]:
 
 
 @pytest.fixture(scope="session")
+def planet_cookies() -> typing.Mapping[str, str]:
+    if not os.environ.get("PLANET_COOKIES"):
+        pytest.skip("No Petit Planet cookies set")
+
+    return genshin.client.manager.parse_cookie(os.environ["PLANET_COOKIES"])
+
+
+@pytest.fixture(scope="session")
 def cookies() -> typing.Mapping[str, str]:
     if not os.environ.get("GENSHIN_COOKIES"):
         pytest.skip("No Genshin cookies set")
@@ -143,6 +151,11 @@ async def zzz_client(zzz_cookies: typing.Mapping[str, str], cache: genshin.Cache
 @pytest.fixture(scope="session")
 async def hsr_client(hsr_cookies: typing.Mapping[str, str], cache: genshin.Cache, hsr_uid: int):
     return genshin.Client(hsr_cookies, debug=True, game=genshin.Game.STARRAIL, cache=cache, uid=hsr_uid)
+
+
+@pytest.fixture(scope="session")
+async def planet_client(planet_cookies: typing.Mapping[str, str], cache: genshin.Cache):
+    return genshin.Client(planet_cookies, debug=True, game=genshin.Game.PETIT_PLANET, cache=cache)
 
 
 @pytest.fixture(scope="session")

@@ -57,6 +57,8 @@ class DailyRewardClient(base.BaseClient):
             headers["x-rpc-signgame"] = "nxx"
         elif game is types.Game.HONKAI:
             headers["x-rpc-signgame"] = "bh3"
+        elif game is types.Game.PETIT_PLANET:
+            headers["x-rpc-signgame"] = "hyg"
 
         if self.region == types.Region.OVERSEAS:
             params["lang"] = lang or self.lang

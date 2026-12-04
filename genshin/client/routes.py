@@ -224,6 +224,7 @@ REWARD_URL = GameRoute(
         hkrpg="https://sg-public-api.hoyolab.com/event/luna/hkrpg/os?act_id=e202303301540311",
         nap="https://sg-public-api.hoyolab.com/event/luna/zzz/os?act_id=e202406031448091",
         tot="https://sg-public-api.hoyolab.com/event/luna/nxx/os?act_id=e202202281857121",
+        hyg="https://sg-act-public-api.hoyolab.com/event/luna/hyg/os?act_id=e202611201450041",
     ),
     chinese=dict(
         genshin="https://api-takumi.mihoyo.com/event/luna/hk4e?act_id=e202311201442471",
@@ -231,6 +232,7 @@ REWARD_URL = GameRoute(
         hkrpg="https://api-takumi.mihoyo.com/event/luna/hkrpg?act_id=e202304121516551",
         nap="https://api-takumi.mihoyo.com/event/luna/zzz?act_id=e202406242138391",
         tot="https://api-takumi.mihoyo.com/event/luna/nxx?act_id=e202202251749321",
+        hyg="https://api-takumi.mihoyo.com/event/luna/hyg?act_id=e202611241658231",
     ),
 )
 

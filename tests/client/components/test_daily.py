@@ -50,6 +50,23 @@ async def test_starrail_daily_reward(lclient: genshin.Client):
     assert rewards[claimed_rewards].name == reward.name
 
 
+async def test_planet_daily_reward(planet_client: genshin.Client):
+    signed_in, claimed_rewards = await planet_client.get_reward_info()
+
+    try:
+        reward = await planet_client.claim_daily_reward()
+    except genshin.DailyGeetestTriggered:
+        pytest.skip("Geetest triggered on daily reward.")
+    except genshin.AlreadyClaimed:
+        assert signed_in
+        return
+    else:
+        assert not signed_in
+
+    rewards = await planet_client.get_monthly_rewards()
+    assert rewards[claimed_rewards].name == reward.name
+
+
 async def test_monthly_rewards(lclient: genshin.Client):
     rewards = await lclient.get_monthly_rewards()
     now = datetime.datetime.now(genshin.constants.CN_TIMEZONE)
