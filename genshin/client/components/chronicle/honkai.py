@@ -54,14 +54,36 @@ class HonkaiBattleChronicleClient(base.BaseBattleChronicleClient):
         data = await self._request_honkai_record("index", uid, lang=lang)
         return models.HonkaiUserStats(**data)
 
+    @typing.overload
+    async def get_honkai_battlesuits(
+        self,
+        uid: int,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.FullBattlesuit]: ...
+    @typing.overload
+    async def get_honkai_battlesuits(
+        self,
+        uid: int,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_honkai_battlesuits(
         self,
         uid: int,
         *,
         lang: typing.Optional[str] = None,
-    ) -> typing.Sequence[models.FullBattlesuit]:
-        """Get honkai battlesuits."""
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.FullBattlesuit], typing.Mapping[str, typing.Any]]:
+        """Get honkai battlesuits.
+
+        Each battlesuit is under the `character` key of an item in the raw data's `characters` list.
+        """
         data = await self._request_honkai_record("characters", uid, lang=lang)
+        if raw:
+            return data
         return [models.FullBattlesuit(**char["character"]) for char in data["characters"]]
 
     async def get_honkai_old_abyss(

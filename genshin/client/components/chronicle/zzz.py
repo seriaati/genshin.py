@@ -197,11 +197,36 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
             return data
         return [models.ZZZPartialAgent(**item) for item in data["avatar_list"]]
 
+    @typing.overload
     async def get_bangboos(
-        self, uid: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> typing.Sequence[models.ZZZBaseBangboo]:
-        """Get all owned ZZZ bangboos."""
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.ZZZBaseBangboo]: ...
+    @typing.overload
+    async def get_bangboos(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_bangboos(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.ZZZBaseBangboo], typing.Mapping[str, typing.Any]]:
+        """Get all owned ZZZ bangboos.
+
+        The bangboos are under the `list` key of the raw data.
+        """
         data = await self._request_zzz_record("buddy/info", uid, lang=lang)
+        if raw:
+            return data
         return [models.ZZZBaseBangboo(**item) for item in data["list"]]
 
     @typing.overload
@@ -268,14 +293,36 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         data = await self._request_upgrade_guide("user/avatar_basic_list", uid, lang=lang)
         return [models.ZZZUpgradeGuideAgent(**item) for item in data["list"]]
 
+    @typing.overload
+    async def get_zzz_agent_upgrade_guide(
+        self,
+        character_id: typing.Union[int, typing.Sequence[int]],
+        *,
+        uid: typing.Optional[int] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.ZZZAgentUpgradeGuide]: ...
+    @typing.overload
+    async def get_zzz_agent_upgrade_guide(
+        self,
+        character_id: typing.Union[int, typing.Sequence[int]],
+        *,
+        uid: typing.Optional[int] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_zzz_agent_upgrade_guide(
         self,
         character_id: typing.Union[int, typing.Sequence[int]],
         *,
         uid: typing.Optional[int] = None,
         lang: typing.Optional[str] = None,
-    ) -> typing.Sequence[models.ZZZAgentUpgradeGuide]:
-        """Get detailed builds and recommended upgrade guides for ZZZ agents."""
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.ZZZAgentUpgradeGuide], typing.Mapping[str, typing.Any]]:
+        """Get detailed builds and recommended upgrade guides for ZZZ agents.
+
+        The guides are under the `list` key of the raw data.
+        """
         if isinstance(character_id, int):
             character_id = [character_id]
 
@@ -289,6 +336,8 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         data = await self._request_upgrade_guide(
             "user/batch_avatar_detail_v2", uid, lang=lang, body={"avatar_list": avatar_list}
         )
+        if raw:
+            return data
         return [models.ZZZAgentUpgradeGuide(**item) for item in data["list"]]
 
     async def get_all_zzz_agent_upgrade_guides(
