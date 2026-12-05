@@ -83,7 +83,7 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[False] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.ZZZNotes: ...
     @typing.overload
     async def get_zzz_notes(
@@ -92,7 +92,7 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[True] = ...,
+        raw: typing.Literal[True] = ...,
     ) -> typing.Mapping[str, typing.Any]: ...
     async def get_zzz_notes(
         self,
@@ -100,7 +100,7 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         *,
         lang: typing.Optional[str] = None,
         autoauth: bool = True,
-        return_raw_data: bool = False,
+        raw: bool = False,
     ) -> typing.Union[models.ZZZNotes, typing.Mapping[str, typing.Any]]:
         """Get ZZZ sticky notes (real-time notes)."""
         try:
@@ -115,7 +115,7 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
             await self.update_settings(3, True, game=types.Game.ZZZ)
             data = await self._request_zzz_record("note", uid, lang=lang)
 
-        if return_raw_data:
+        if raw:
             return data
         return models.ZZZNotes(**data)
 

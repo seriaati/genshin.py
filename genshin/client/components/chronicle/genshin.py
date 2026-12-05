@@ -92,7 +92,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         characters: typing.Optional[typing.Sequence[int]] = ...,
         lang: typing.Optional[str] = ...,
-        return_raw_data: typing.Literal[False] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.GenshinDetailCharacters: ...
     @typing.overload
     async def get_genshin_detailed_characters(
@@ -101,7 +101,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         characters: typing.Optional[typing.Sequence[int]] = ...,
         lang: typing.Optional[str] = ...,
-        return_raw_data: typing.Literal[True] = ...,
+        raw: typing.Literal[True] = ...,
     ) -> typing.Mapping[str, typing.Any]: ...
     async def get_genshin_detailed_characters(
         self,
@@ -109,7 +109,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         characters: typing.Optional[typing.Sequence[int]] = None,
         lang: typing.Optional[str] = None,
-        return_raw_data: bool = False,
+        raw: bool = False,
     ) -> typing.Union[models.GenshinDetailCharacters, typing.Mapping[str, typing.Any]]:
         """Return a list of genshin characters with full details."""
         if (
@@ -121,7 +121,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         data = await self._request_genshin_record(
             "character/detail", uid, lang=lang, method="POST", payload={"character_ids": (*characters,)}
         )
-        if return_raw_data:
+        if raw:
             return data
         return models.GenshinDetailCharacters(**data)
 
@@ -229,7 +229,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[False] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.Notes: ...
     @typing.overload
     async def get_genshin_notes(
@@ -238,7 +238,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[True] = ...,
+        raw: typing.Literal[True] = ...,
     ) -> typing.Mapping[str, typing.Any]: ...
     async def get_genshin_notes(
         self,
@@ -246,7 +246,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = None,
         autoauth: bool = True,
-        return_raw_data: bool = False,
+        raw: bool = False,
     ) -> typing.Union[models.Notes, typing.Mapping[str, typing.Any]]:
         """Get genshin real-time notes."""
         try:
@@ -261,7 +261,7 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
             await self.update_settings(3, True, game=types.Game.GENSHIN)
             data = await self._request_genshin_record("dailyNote", uid, lang=lang)
 
-        if return_raw_data:
+        if raw:
             return data
         return models.Notes(**data)
 

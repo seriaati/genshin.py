@@ -132,22 +132,22 @@ class HonkaiBattleChronicleClient(base.BaseBattleChronicleClient):
 
     @typing.overload
     async def get_honkai_notes(
-        self, uid: int, *, lang: typing.Optional[str] = ..., return_raw_data: typing.Literal[False] = ...
+        self, uid: int, *, lang: typing.Optional[str] = ..., raw: typing.Literal[False] = ...
     ) -> models.HonkaiNotes: ...
     @typing.overload
     async def get_honkai_notes(
-        self, uid: int, *, lang: typing.Optional[str] = ..., return_raw_data: typing.Literal[True] = ...
+        self, uid: int, *, lang: typing.Optional[str] = ..., raw: typing.Literal[True] = ...
     ) -> typing.Mapping[str, typing.Any]: ...
     async def get_honkai_notes(
         self,
         uid: int,
         *,
         lang: typing.Optional[str] = None,
-        return_raw_data: bool = False,
+        raw: bool = False,
     ) -> typing.Union[models.HonkaiNotes, typing.Mapping[str, typing.Any]]:
         """Get honkai memorial arena."""
         data = await self._request_honkai_record("note", uid, lang=lang)
-        if return_raw_data:
+        if raw:
             return data
         return models.HonkaiNotes(**data)
 

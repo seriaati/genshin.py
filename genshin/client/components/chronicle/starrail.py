@@ -64,7 +64,7 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[False] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.StarRailNote: ...
     @typing.overload
     async def get_starrail_notes(
@@ -73,7 +73,7 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         autoauth: bool = ...,
-        return_raw_data: typing.Literal[True] = ...,
+        raw: typing.Literal[True] = ...,
     ) -> typing.Mapping[str, typing.Any]: ...
     async def get_starrail_notes(
         self,
@@ -81,7 +81,7 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = None,
         autoauth: bool = True,
-        return_raw_data: bool = False,
+        raw: bool = False,
     ) -> typing.Union[models.StarRailNote, typing.Mapping[str, typing.Any]]:
         """Get starrail real-time notes."""
         try:
@@ -96,7 +96,7 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
             await self.update_settings(3, True, game=types.Game.STARRAIL)
             data = await self._request_starrail_record("note", uid, lang=lang)
 
-        if return_raw_data:
+        if raw:
             return data
         return models.StarRailNote(**data)
 
