@@ -4,8 +4,10 @@ import datetime
 import enum
 import typing
 
+import pydantic
+
 from genshin.constants import CN_TIMEZONE
-from genshin.models.model import Aliased, APIModel, TZDateTime, Unique
+from genshin.models.model import Aliased, APIModel, TZDateTime, Unique, prevent_enum_error
 
 __all__ = [
     "ClaimedDailyReward",
@@ -63,7 +65,7 @@ class DailyRewardResignInfo(APIModel):
     claimed_rewards: int = Aliased("sign_cnt", default=0)
 
     @property
-    def available_cards(self) -> int:
+    def cards_available(self) -> int:
         """Make-up cards that can be spent right now.
 
         The Genshin page reads ``quality_cnt``; the luna pages (ZZZ, HSR...) compute
@@ -86,7 +88,7 @@ class DailyRewardResignInfo(APIModel):
         """Whether a missed day can be made up right now."""
         return (
             self.missed_days > 0
-            and self.available_cards >= self.cost
+            and self.cards_available >= self.cost
             and not self.daily_limit_reached
             and not self.monthly_limit_reached
         )
@@ -95,13 +97,13 @@ class DailyRewardResignInfo(APIModel):
 class DailyRewardTaskStatus(str, enum.Enum):
     """Status of a make-up card task."""
 
-    READY = "TT_Ready"
+    UNFINISHED = "TT_Ready"
     """Not done yet."""
 
     DONE = "TT_Done"
     """Done, the make-up card can be claimed."""
 
-    AWARDED = "TT_Award"
+    CLAIMED = "TT_Award"
     """Done and the make-up card was already claimed."""
 
 
@@ -125,3 +127,11 @@ class DailyRewardTask(APIModel, Unique):
     jump_url: str = ""
     current: int = 0
     total: int = 0
+
+    @pydantic.field_validator("status", mode="before")
+    def __parse_status(cls, v: str) -> typing.Union[DailyRewardTaskStatus, str]:
+        return prevent_enum_error(v, DailyRewardTaskStatus)
+
+    @pydantic.field_validator("type", mode="before")
+    def __parse_type(cls, v: str) -> typing.Union[DailyRewardTaskType, str]:
+        return prevent_enum_error(v, DailyRewardTaskType)

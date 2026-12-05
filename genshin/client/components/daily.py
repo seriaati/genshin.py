@@ -201,10 +201,10 @@ class DailyRewardClient(base.BaseClient):
         payload: typing.Dict[str, typing.Any] = {
             "act_id": routes.REWARD_URL.get_url(self.region, game).query["act_id"],
         }
-        if self.region == types.Region.OVERSEAS:
+        if self.region is types.Region.OVERSEAS:
             payload["lang"] = lang or self.lang
-            # The luna pages (ZZZ, HSR, ...) also send the game account; the Genshin page doesn't.
-            if game is not types.Game.GENSHIN:
+            # Only the luna pages (HSR, ZZZ, ToT, Petit Planet) also send the game account.
+            if game in {types.Game.STARRAIL, types.Game.ZZZ, types.Game.TOT, types.Game.PETIT_PLANET}:
                 account = await self._get_account(game)
                 payload["uid"] = account.uid
                 payload["region"] = account.server
@@ -282,10 +282,14 @@ class DailyRewardClient(base.BaseClient):
         """
         claimed = 0
         for task in await self.get_daily_reward_tasks(game=game, lang=lang):
-            if task.status == models.DailyRewardTaskStatus.READY and task.type == models.DailyRewardTaskType.JUMP:
-                await self.complete_daily_reward_task(task.id, game=game, lang=lang)
-            elif task.status != models.DailyRewardTaskStatus.DONE:
+            if task.status is models.DailyRewardTaskStatus.CLAIMED:
                 continue
+
+            if task.status is models.DailyRewardTaskStatus.UNFINISHED:
+                # BBS tasks (posting, liking...) can't be completed through this API.
+                if task.type is not models.DailyRewardTaskType.JUMP:
+                    continue
+                await self.complete_daily_reward_task(task.id, game=game, lang=lang)
 
             await self.claim_daily_reward_task(task.id, game=game, lang=lang)
             claimed += 1
