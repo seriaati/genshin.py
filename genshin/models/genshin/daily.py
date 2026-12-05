@@ -100,7 +100,7 @@ class DailyRewardTaskStatus(str, enum.Enum):
     UNFINISHED = "TT_Ready"
     """Not done yet."""
 
-    DONE = "TT_Done"
+    FINISHED = "TT_Done"
     """Done, the make-up card can be claimed."""
 
     CLAIMED = "TT_Award"
