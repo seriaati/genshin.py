@@ -398,6 +398,26 @@ class HoyolabClient(base.BaseClient):
             method="POST",
         )
 
+    @typing.overload
+    async def get_mimo_shop_items(
+        self,
+        *,
+        game_id: typing.Optional[int] = ...,
+        version_id: typing.Optional[int] = ...,
+        game: typing.Optional[typing.Union[typing.Literal["hoyolab"], types.Game]] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.MimoShopItem]: ...
+    @typing.overload
+    async def get_mimo_shop_items(
+        self,
+        *,
+        game_id: typing.Optional[int] = ...,
+        version_id: typing.Optional[int] = ...,
+        game: typing.Optional[typing.Union[typing.Literal["hoyolab"], types.Game]] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     @base.region_specific(types.Region.OVERSEAS)
     async def get_mimo_shop_items(
         self,
@@ -406,13 +426,19 @@ class HoyolabClient(base.BaseClient):
         version_id: typing.Optional[int] = None,
         game: typing.Optional[typing.Union[typing.Literal["hoyolab"], types.Game]] = None,
         lang: typing.Optional[str] = None,
-    ) -> typing.Sequence[models.MimoShopItem]:
-        """Get a list of Traveling Mimo shop items."""
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.MimoShopItem], typing.Mapping[str, typing.Any]]:
+        """Get a list of Traveling Mimo shop items.
+
+        The items are under the `exchange_award_list` key of the raw data.
+        """
         game_id, version_id = await self._parse_mimo_args(game_id, version_id, game)
         data = await self._request_mimo(
             "exchange-list",
             params=dict(game_id=game_id, lang=lang or self.lang, version_id=version_id),
         )
+        if raw:
+            return data
         return [models.MimoShopItem(**i) for i in data["exchange_award_list"]]
 
     @base.region_specific(types.Region.OVERSEAS)
@@ -549,6 +575,26 @@ class HoyolabClient(base.BaseClient):
         """Leave a topic."""
         await self._request_join(topic_id, is_cancel=True)
 
+    @typing.overload
+    async def get_web_events(
+        self,
+        game: typing.Optional[types.Game] = ...,
+        *,
+        size: int = ...,
+        offset: typing.Optional[int] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> list[models.WebEvent]: ...
+    @typing.overload
+    async def get_web_events(
+        self,
+        game: typing.Optional[types.Game] = ...,
+        *,
+        size: int = ...,
+        offset: typing.Optional[int] = ...,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     @base.region_specific(types.Region.OVERSEAS)
     async def get_web_events(
         self,
@@ -557,8 +603,12 @@ class HoyolabClient(base.BaseClient):
         size: int = 15,
         offset: typing.Optional[int] = None,
         lang: typing.Optional[str] = None,
-    ) -> list[models.WebEvent]:
-        """Get a list of web events."""
+        raw: bool = False,
+    ) -> typing.Union[list[models.WebEvent], typing.Mapping[str, typing.Any]]:
+        """Get a list of web events.
+
+        The events are under the `list` key of the raw data.
+        """
         game = game or self.default_game
         if game is None:
             raise ValueError("No default game set.")
@@ -568,6 +618,8 @@ class HoyolabClient(base.BaseClient):
             params=dict(gids=constants.WEB_EVENT_GAME_IDS[game], size=size, offset=offset or ""),
             lang=lang,
         )
+        if raw:
+            return data
         return [models.WebEvent(**i) for i in data["list"]]
 
     @base.region_specific(types.Region.OVERSEAS)
@@ -606,17 +658,31 @@ class HoyolabClient(base.BaseClient):
         )
         return models.AccompanyResult(**data)
 
+    @typing.overload
+    async def get_accompany_character_details(
+        self, *, topic_id: int, lang: typing.Optional[str] = ..., raw: typing.Literal[False] = ...
+    ) -> models.AccompanyCharacterDetails: ...
+    @typing.overload
+    async def get_accompany_character_details(
+        self, *, topic_id: int, lang: typing.Optional[str] = ..., raw: typing.Literal[True] = ...
+    ) -> typing.Mapping[str, typing.Any]: ...
     @base.region_specific(types.Region.OVERSEAS)
     async def get_accompany_character_details(
-        self, *, topic_id: int, lang: typing.Optional[str] = None
-    ) -> models.AccompanyCharacterDetails:
-        """Get the page details of an accompany character, topic_id can be found by calling get_accompany_characters."""
+        self, *, topic_id: int, lang: typing.Optional[str] = None, raw: bool = False
+    ) -> typing.Union[models.AccompanyCharacterDetails, typing.Mapping[str, typing.Any]]:
+        """Get the page details of an accompany character, topic_id can be found by calling get_accompany_characters.
+
+        The details are `AccompanyCharacterDetails(**data["info"]["role_info"], stats=data["info"]["stat"])`
+        of the raw data.
+        """
         await self._complete_stuid_cookie()
         data = await self.request_bbs(
             "community/painter/api/topic/info",
             params=dict(topic_id=topic_id, scene="SceneAll"),
             lang=lang,
         )
+        if raw:
+            return data
         return models.AccompanyCharacterDetails(**data["info"]["role_info"], stats=data["info"]["stat"])
 
     @base.region_specific(types.Region.OVERSEAS)
