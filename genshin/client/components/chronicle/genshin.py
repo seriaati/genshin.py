@@ -94,14 +94,36 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
             return data
         return models.PartialGenshinUserStats(**data)
 
+    @typing.overload
+    async def get_genshin_characters(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.Character]: ...
+    @typing.overload
+    async def get_genshin_characters(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_genshin_characters(
         self,
         uid: typing.Optional[int] = None,
         *,
         lang: typing.Optional[str] = None,
-    ) -> typing.Sequence[models.Character]:
-        """Get genshin user characters."""
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.Character], typing.Mapping[str, typing.Any]]:
+        """Get genshin user characters.
+
+        The characters are under the `list` key of the raw data.
+        """
         data = await self._request_genshin_record("character/list", uid, lang=lang, method="POST")
+        if raw:
+            return data
         return [models.Character(**i) for i in data["list"]]
 
     @typing.overload
@@ -392,11 +414,33 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
             ),
         )
 
+    @typing.overload
     async def get_genshin_event_calendar(
-        self, uid: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> models.GenshinEventCalendar:
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.GenshinEventCalendar: ...
+    @typing.overload
+    async def get_genshin_event_calendar(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_genshin_event_calendar(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[models.GenshinEventCalendar, typing.Mapping[str, typing.Any]]:
         """Get Genshin event calendar."""
         data = await self._request_genshin_record("act_calendar", uid, lang=lang, method="POST")
+        if raw:
+            return data
         return models.GenshinEventCalendar(**data)
 
     async def get_envisaged_echoes(

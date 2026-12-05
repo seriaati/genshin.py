@@ -630,18 +630,65 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
 
         return paginators.MergedPaginator(iterators, key=lambda wish: wish.time.timestamp())
 
+    @typing.overload
     async def get_zzz_event_calendar(
-        self, uid: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> typing.Sequence[models.ZZZEvent]:
-        """Get ZZZ event calendar."""
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.ZZZEvent]: ...
+    @typing.overload
+    async def get_zzz_event_calendar(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_zzz_event_calendar(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.ZZZEvent], typing.Mapping[str, typing.Any]]:
+        """Get ZZZ event calendar.
+
+        The events are under the `activity_list` key of the raw data.
+        """
         data = await self._request_zzz_record("activity_calendar", uid, lang=lang, use_uid_in_payload=True)
+        if raw:
+            return data
         return [models.ZZZEvent(**item) for item in data["activity_list"]]
 
+    @typing.overload
     async def get_zzz_gacha_calendar(
-        self, uid: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> models.ZZZGachaCalendar:
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.ZZZGachaCalendar: ...
+    @typing.overload
+    async def get_zzz_gacha_calendar(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_zzz_gacha_calendar(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[models.ZZZGachaCalendar, typing.Mapping[str, typing.Any]]:
         """Get ZZZ gacha calendar."""
         data = await self._request_zzz_record("gacha_calendar", uid, lang=lang, use_uid_in_payload=True)
+        if raw:
+            return data
         return models.ZZZGachaCalendar(**data)
 
     async def get_zzz_gacha_info(

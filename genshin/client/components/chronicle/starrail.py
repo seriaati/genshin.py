@@ -307,14 +307,33 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         )
         return models.StarRailAPCShadow(**data)
 
+    @typing.overload
+    async def get_starrail_event_calendar(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.HSREventCalendar: ...
+    @typing.overload
+    async def get_starrail_event_calendar(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_starrail_event_calendar(
         self,
         uid: typing.Optional[int] = None,
         *,
         lang: typing.Optional[str] = None,
-    ) -> models.HSREventCalendar:
+        raw: bool = False,
+    ) -> typing.Union[models.HSREventCalendar, typing.Mapping[str, typing.Any]]:
         """Get HSR event calendar."""
         data = await self._request_starrail_record("get_act_calender", uid, lang=lang, cache=True)
+        if raw:
+            return data
         return models.HSREventCalendar(**data)
 
     get_apocalyptic_shadow = get_starrail_apc_shadow
