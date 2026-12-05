@@ -77,10 +77,33 @@ class BaseBattleChronicleClient(base.BaseClient):
 
         return data
 
+    @typing.overload
     async def get_record_cards(
-        self, hoyolab_id: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> list[models.hoyolab.RecordCard]:
-        """Get a user's record cards."""
+        self,
+        hoyolab_id: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> list[models.hoyolab.RecordCard]: ...
+    @typing.overload
+    async def get_record_cards(
+        self,
+        hoyolab_id: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_record_cards(
+        self,
+        hoyolab_id: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[list[models.hoyolab.RecordCard], typing.Mapping[str, typing.Any]]:
+        """Get a user's record cards.
+
+        The cards are under the `list` key of the raw data.
+        """
         hoyolab_id = hoyolab_id or self._get_hoyolab_id()
 
         cache_key = cache.cache_key("records", hoyolab_id=hoyolab_id, lang=lang or self.lang)
@@ -94,6 +117,8 @@ class BaseBattleChronicleClient(base.BaseClient):
             else:
                 raise errors.DataNotPublic({"retcode": 10102})
 
+        if raw:
+            return data
         return [models.hoyolab.RecordCard(**card) for card in data["list"]]
 
     @deprecation.deprecated("get_record_cards")

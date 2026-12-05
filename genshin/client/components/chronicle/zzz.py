@@ -165,11 +165,36 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         data = await self._request_zzz_record("index", uid, lang=lang)
         return models.ZZZUserStats(**data)
 
+    @typing.overload
     async def get_zzz_agents(
-        self, uid: typing.Optional[int] = None, *, lang: typing.Optional[str] = None
-    ) -> typing.Sequence[models.ZZZPartialAgent]:
-        """Get all owned ZZZ characters (only brief info)."""
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> typing.Sequence[models.ZZZPartialAgent]: ...
+    @typing.overload
+    async def get_zzz_agents(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_zzz_agents(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[typing.Sequence[models.ZZZPartialAgent], typing.Mapping[str, typing.Any]]:
+        """Get all owned ZZZ characters (only brief info).
+
+        The agents are under the `avatar_list` key of the raw data.
+        """
         data = await self._request_zzz_record("avatar/basic", uid, lang=lang)
+        if raw:
+            return data
         return [models.ZZZPartialAgent(**item) for item in data["avatar_list"]]
 
     async def get_bangboos(

@@ -100,17 +100,40 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
             return data
         return models.StarRailNote(**data)
 
+    @typing.overload
+    async def get_starrail_user(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.StarRailUserStats: ...
+    @typing.overload
+    async def get_starrail_user(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_starrail_user(
         self,
         uid: typing.Optional[int] = None,
         *,
         lang: typing.Optional[str] = None,
-    ) -> models.StarRailUserStats:
-        """Get starrail user."""
+        raw: bool = False,
+    ) -> typing.Union[models.StarRailUserStats, typing.Mapping[str, typing.Any]]:
+        """Get starrail user.
+
+        The raw data is the index data with the basic info under the `info` key.
+        """
         index_data, basic_info = await asyncio.gather(
             self._request_starrail_record("index", uid, lang=lang),
             self._request_starrail_record("role/basicInfo", uid, lang=lang),
         )
+        if raw:
+            return {**index_data, "info": basic_info}
+
         basic_data = models.StarRailUserInfo(**basic_info)
         return models.StarRailUserStats(**index_data, info=basic_data)
 
@@ -121,6 +144,7 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         simple: typing.Literal[False] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.StarRailDetailCharacterResponse: ...
 
     @typing.overload
@@ -130,7 +154,18 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = ...,
         simple: typing.Literal[True] = ...,
+        raw: typing.Literal[False] = ...,
     ) -> models.StarRailSimpleCharacterResponse: ...
+
+    @typing.overload
+    async def get_starrail_characters(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        simple: bool = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
 
     async def get_starrail_characters(
         self,
@@ -138,11 +173,16 @@ class StarRailBattleChronicleClient(base.BaseBattleChronicleClient):
         *,
         lang: typing.Optional[str] = None,
         simple: bool = False,
-    ) -> typing.Union[models.StarRailSimpleCharacterResponse, models.StarRailDetailCharacterResponse]:
+        raw: bool = False,
+    ) -> typing.Union[
+        models.StarRailSimpleCharacterResponse, models.StarRailDetailCharacterResponse, typing.Mapping[str, typing.Any]
+    ]:
         """Get starrail characters."""
         payload = {"need_wiki": "true"}
         data = await self._request_starrail_record("avatar/info", uid, lang=lang, payload=payload)
 
+        if raw:
+            return data
         if simple:
             return models.StarRailSimpleCharacterResponse(**data)
         return models.StarRailDetailCharacterResponse(**data)

@@ -60,12 +60,29 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
             cache=cache_key,
         )
 
+    @typing.overload
+    async def get_partial_genshin_user(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.PartialGenshinUserStats: ...
+    @typing.overload
+    async def get_partial_genshin_user(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
     async def get_partial_genshin_user(
         self,
         uid: typing.Optional[int] = None,
         *,
         lang: typing.Optional[str] = None,
-    ) -> models.PartialGenshinUserStats:
+        raw: bool = False,
+    ) -> typing.Union[models.PartialGenshinUserStats, typing.Mapping[str, typing.Any]]:
         """Get partial genshin user without character equipment."""
         data = await self._request_genshin_record(
             "index",
@@ -73,6 +90,8 @@ class GenshinBattleChronicleClient(base.BaseBattleChronicleClient):
             lang=lang,
             payload={"avatar_list_type": 0},  # Set to 1 for characters with equipment
         )
+        if raw:
+            return data
         return models.PartialGenshinUserStats(**data)
 
     async def get_genshin_characters(
