@@ -84,6 +84,11 @@ async def test_lost_void_summary(zzz_client: genshin.Client):
     assert data
 
 
+async def test_labyrinth_summary(zzz_client: genshin.Client):
+    data = await zzz_client.get_labyrinth_summary()
+    assert data
+
+
 async def test_threshold_simulation_brief(zzz_client: genshin.Client):
     brief = await zzz_client.get_threshold_simulation_brief()
     assert brief

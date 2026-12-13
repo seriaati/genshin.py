@@ -505,6 +505,35 @@ class ZZZBattleChronicleClient(base.BaseBattleChronicleClient, badge.BadgeLoginC
         data = await self._request_zzz_record("abysss2_abstract", uid, lang=lang, use_uid_in_payload=True)
         return models.LostVoidSummary(**data)
 
+    @typing.overload
+    async def get_labyrinth_summary(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[False] = ...,
+    ) -> models.LabyrinthSummary: ...
+    @typing.overload
+    async def get_labyrinth_summary(
+        self,
+        uid: typing.Optional[int] = ...,
+        *,
+        lang: typing.Optional[str] = ...,
+        raw: typing.Literal[True] = ...,
+    ) -> typing.Mapping[str, typing.Any]: ...
+    async def get_labyrinth_summary(
+        self,
+        uid: typing.Optional[int] = None,
+        *,
+        lang: typing.Optional[str] = None,
+        raw: bool = False,
+    ) -> typing.Union[models.LabyrinthSummary, typing.Mapping[str, typing.Any]]:
+        """Get ZZZ Enigma of the Labyrinth summary."""
+        data = await self._request_zzz_record("zenkov_abstract_info", uid, lang=lang, use_uid_in_payload=True)
+        if raw:
+            return data
+        return models.LabyrinthSummary(**data)
+
     async def get_threshold_simulation_brief(
         self, uid: typing.Optional[int] = None, *, previous: bool = False, lang: typing.Optional[str] = None
     ) -> models.ThresholdSimulationInfo:
