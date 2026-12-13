@@ -51,13 +51,18 @@ class AnnihilationSimulacrumChallenge(APIModel):
 
     rank: int
     star: int
-    duration: datetime.timedelta = Aliased("challenge_time")
+    duration: typing.Optional[datetime.timedelta] = Aliased("challenge_time")
+    """None if the boss has not been challenged."""
 
     boss: AnnihilationSimulacrumBoss
     agents: typing.Sequence[AnnihilationSimulacrumAgent] = Aliased("avatar_list")
 
     @pydantic.field_validator("duration", mode="before")
-    def __parse_duration(cls, value: typing.Mapping[str, typing.Any]) -> datetime.timedelta:
+    def __parse_duration(
+        cls, value: typing.Optional[typing.Mapping[str, typing.Any]]
+    ) -> typing.Optional[datetime.timedelta]:
+        if value is None:
+            return None
         return datetime.timedelta(
             days=value["day"], hours=value["hour"], minutes=value["minute"], seconds=value["second"]
         )

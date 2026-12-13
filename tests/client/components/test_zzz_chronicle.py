@@ -74,6 +74,11 @@ async def test_deadly_assault(zzz_client: genshin.Client):
     assert data
 
 
+async def test_annihilation_simulacrum(zzz_client: genshin.Client):
+    data = await zzz_client.get_annihilation_simulacrum()
+    assert data
+
+
 async def test_lost_void_summary(zzz_client: genshin.Client):
     data = await zzz_client.get_lost_void_summary()
     assert data
