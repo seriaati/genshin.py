@@ -112,7 +112,7 @@ class LabyrinthSummary(APIModel):
 
     unlocked: bool = Aliased("abyss_unlock")
     weekly_time_remaining: datetime.timedelta = Aliased("refresh_time")
-    weekly_commissions: LabyrinthCommissionProgress = Aliased("abyss_duty")
+    weekly_commissions: typing.Optional[LabyrinthCommissionProgress] = Aliased("abyss_duty", default=None)
 
     # These three are display strings: the API abbreviates large numbers, e.g. '478.35K'.
     total_extracted: str = Aliased("collect_total_value")
