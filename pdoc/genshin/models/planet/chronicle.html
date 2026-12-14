@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>genshin.models.planet.chronicle API documentation</title>
+<meta name="description" content="Petit Planet battle chronicle models.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>genshin.models.planet.chronicle</code></h1>
+</header>
+<section id="section-intro">
+<p>Petit Planet battle chronicle models.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetAchievement"><code class="flex name class">
+<span>class <span class="ident">PlanetAchievement</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetAchievement(APIModel):
+    &#34;&#34;&#34;Petit Planet achievement overview.&#34;&#34;&#34;
+
+    most_recent_score: int</code></pre>
+</details>
+<div class="desc"><p>Petit Planet achievement overview.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetAchievement.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetAchievement.most_recent_score"><code class="name">var <span class="ident">most_recent_score</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackground"><code class="flex name class">
+<span>class <span class="ident">PlanetBackground</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetBackground(APIModel, Unique):
+    &#34;&#34;&#34;Record card background.&#34;&#34;&#34;
+
+    id: int
+    url: str</code></pre>
+</details>
+<div class="desc"><p>Record card background.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetBackground.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackground.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackground.url"><code class="name">var <span class="ident">url</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackgrounds"><code class="flex name class">
+<span>class <span class="ident">PlanetBackgrounds</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetBackgrounds(APIModel):
+    &#34;&#34;&#34;Available and selected record card backgrounds.&#34;&#34;&#34;
+
+    backgrounds: typing.Sequence[PlanetBackground] = Aliased(&#34;list&#34;)
+    current: PlanetBackground</code></pre>
+</details>
+<div class="desc"><p>Available and selected record card backgrounds.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetBackgrounds.backgrounds"><code class="name">var <span class="ident">backgrounds</span> : Sequence[<a title="genshin.models.planet.chronicle.PlanetBackground" href="#genshin.models.planet.chronicle.PlanetBackground">PlanetBackground</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackgrounds.current"><code class="name">var <span class="ident">current</span> : <a title="genshin.models.planet.chronicle.PlanetBackground" href="#genshin.models.planet.chronicle.PlanetBackground">PlanetBackground</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetBackgrounds.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodex"><code class="flex name class">
+<span>class <span class="ident">PlanetCodex</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetCodex(APIModel):
+    &#34;&#34;&#34;Petit Planet codex (collection) overview.&#34;&#34;&#34;
+
+    categories: typing.Sequence[PlanetCodexCategory] = Aliased(&#34;list&#34;)
+    progress: PlanetCodexProgress = Aliased(&#34;total_progress&#34;)
+    score: int = Aliased(&#34;codex_score&#34;)
+    most_recent_score: int</code></pre>
+</details>
+<div class="desc"><p>Petit Planet codex (collection) overview.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetCodex.categories"><code class="name">var <span class="ident">categories</span> : Sequence[<a title="genshin.models.planet.chronicle.PlanetCodexCategory" href="#genshin.models.planet.chronicle.PlanetCodexCategory">PlanetCodexCategory</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodex.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodex.most_recent_score"><code class="name">var <span class="ident">most_recent_score</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodex.progress"><code class="name">var <span class="ident">progress</span> : <a title="genshin.models.planet.chronicle.PlanetCodexProgress" href="#genshin.models.planet.chronicle.PlanetCodexProgress">PlanetCodexProgress</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodex.score"><code class="name">var <span class="ident">score</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory"><code class="flex name class">
+<span>class <span class="ident">PlanetCodexCategory</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetCodexCategory(APIModel, Unique):
+    &#34;&#34;&#34;Collection progress of a single codex category.&#34;&#34;&#34;
+
+    id: int
+    # The API returns Chinese names regardless of language; use type for a stable category.
+    name: str
+    icon: str
+    type: PlanetCodexType = Aliased(&#34;codex_type&#34;)
+    collected: int = Aliased(&#34;cur&#34;)
+    total: int</code></pre>
+</details>
+<div class="desc"><p>Collection progress of a single codex category.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.collected"><code class="name">var <span class="ident">collected</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexCategory.type"><code class="name">var <span class="ident">type</span> : <a title="genshin.models.planet.chronicle.PlanetCodexType" href="#genshin.models.planet.chronicle.PlanetCodexType">PlanetCodexType</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexProgress"><code class="flex name class">
+<span>class <span class="ident">PlanetCodexProgress</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetCodexProgress(APIModel):
+    &#34;&#34;&#34;Overall codex collection progress.&#34;&#34;&#34;
+
+    collected: int = Aliased(&#34;cur&#34;)
+    total: int
+    percent: float</code></pre>
+</details>
+<div class="desc"><p>Overall codex collection progress.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetCodexProgress.collected"><code class="name">var <span class="ident">collected</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexProgress.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexProgress.percent"><code class="name">var <span class="ident">percent</span> : float</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexProgress.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType"><code class="flex name class">
+<span>class <span class="ident">PlanetCodexType</span></span>
+<span>(</span><span>value, names=None, *, module=None, qualname=None, type=None, start=1)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetCodexType(enum.IntEnum):
+    &#34;&#34;&#34;Petit Planet codex category type.&#34;&#34;&#34;
+
+    UNKNOWN = 0
+    CREATURES = 1
+    PLANTS = 2
+    DISHES = 3
+    FURNITURE = 4
+    CLOTHING = 5
+    MISCELLANEOUS = 6
+
+    @classmethod
+    def _missing_(cls, value: object) -&gt; &#34;PlanetCodexType&#34;:
+        logger.warning(&#34;Unknown %s: %r, please report to developer&#34;, cls.__name__, value)
+        return cls.UNKNOWN</code></pre>
+</details>
+<div class="desc"><p>Petit Planet codex category type.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>enum.IntEnum</li>
+<li>builtins.int</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.CLOTHING"><code class="name">var <span class="ident">CLOTHING</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.CREATURES"><code class="name">var <span class="ident">CREATURES</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.DISHES"><code class="name">var <span class="ident">DISHES</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.FURNITURE"><code class="name">var <span class="ident">FURNITURE</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.MISCELLANEOUS"><code class="name">var <span class="ident">MISCELLANEOUS</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.PLANTS"><code class="name">var <span class="ident">PLANTS</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetCodexType.UNKNOWN"><code class="name">var <span class="ident">UNKNOWN</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetStats"><code class="flex name class">
+<span>class <span class="ident">PlanetStats</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetStats(APIModel):
+    &#34;&#34;&#34;Petit Planet battle chronicle overview.&#34;&#34;&#34;
+
+    codex: PlanetCodex
+    achievement: PlanetAchievement
+    background: PlanetBackgrounds</code></pre>
+</details>
+<div class="desc"><p>Petit Planet battle chronicle overview.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetStats.achievement"><code class="name">var <span class="ident">achievement</span> : <a title="genshin.models.planet.chronicle.PlanetAchievement" href="#genshin.models.planet.chronicle.PlanetAchievement">PlanetAchievement</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetStats.background"><code class="name">var <span class="ident">background</span> : <a title="genshin.models.planet.chronicle.PlanetBackgrounds" href="#genshin.models.planet.chronicle.PlanetBackgrounds">PlanetBackgrounds</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetStats.codex"><code class="name">var <span class="ident">codex</span> : <a title="genshin.models.planet.chronicle.PlanetCodex" href="#genshin.models.planet.chronicle.PlanetCodex">PlanetCodex</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetStats.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser"><code class="flex name class">
+<span>class <span class="ident">PlanetUser</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetUser(APIModel):
+    &#34;&#34;&#34;Petit Planet player profile.&#34;&#34;&#34;
+
+    nickname: str
+    server: str = Aliased(&#34;region&#34;)
+    level: int
+    icon: str = Aliased(&#34;avatar&#34;)
+    avatar_id: int
+    galaxy_type: int
+    galaxy_name: str
+    main_land_name: str
+    login_days: int = Aliased(&#34;cumulative_login_days&#34;)
+    planet_tree_level: int
+    is_online: bool
+    register_time: UnixDateTime
+    last_login_time: UnixDateTime</code></pre>
+</details>
+<div class="desc"><p>Petit Planet player profile.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.chronicle.PlanetUser.avatar_id"><code class="name">var <span class="ident">avatar_id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.galaxy_name"><code class="name">var <span class="ident">galaxy_name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.galaxy_type"><code class="name">var <span class="ident">galaxy_type</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.is_online"><code class="name">var <span class="ident">is_online</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.last_login_time"><code class="name">var <span class="ident">last_login_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.level"><code class="name">var <span class="ident">level</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.login_days"><code class="name">var <span class="ident">login_days</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.main_land_name"><code class="name">var <span class="ident">main_land_name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.nickname"><code class="name">var <span class="ident">nickname</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.planet_tree_level"><code class="name">var <span class="ident">planet_tree_level</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.register_time"><code class="name">var <span class="ident">register_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.chronicle.PlanetUser.server"><code class="name">var <span class="ident">server</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="genshin.models.planet" href="index.html">genshin.models.planet</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetAchievement" href="#genshin.models.planet.chronicle.PlanetAchievement">PlanetAchievement</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetAchievement.model_config" href="#genshin.models.planet.chronicle.PlanetAchievement.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetAchievement.most_recent_score" href="#genshin.models.planet.chronicle.PlanetAchievement.most_recent_score">most_recent_score</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetBackground" href="#genshin.models.planet.chronicle.PlanetBackground">PlanetBackground</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackground.id" href="#genshin.models.planet.chronicle.PlanetBackground.id">id</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackground.model_config" href="#genshin.models.planet.chronicle.PlanetBackground.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackground.url" href="#genshin.models.planet.chronicle.PlanetBackground.url">url</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetBackgrounds" href="#genshin.models.planet.chronicle.PlanetBackgrounds">PlanetBackgrounds</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackgrounds.backgrounds" href="#genshin.models.planet.chronicle.PlanetBackgrounds.backgrounds">backgrounds</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackgrounds.current" href="#genshin.models.planet.chronicle.PlanetBackgrounds.current">current</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetBackgrounds.model_config" href="#genshin.models.planet.chronicle.PlanetBackgrounds.model_config">model_config</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetCodex" href="#genshin.models.planet.chronicle.PlanetCodex">PlanetCodex</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodex.categories" href="#genshin.models.planet.chronicle.PlanetCodex.categories">categories</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodex.model_config" href="#genshin.models.planet.chronicle.PlanetCodex.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodex.most_recent_score" href="#genshin.models.planet.chronicle.PlanetCodex.most_recent_score">most_recent_score</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodex.progress" href="#genshin.models.planet.chronicle.PlanetCodex.progress">progress</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodex.score" href="#genshin.models.planet.chronicle.PlanetCodex.score">score</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory" href="#genshin.models.planet.chronicle.PlanetCodexCategory">PlanetCodexCategory</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.collected" href="#genshin.models.planet.chronicle.PlanetCodexCategory.collected">collected</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.icon" href="#genshin.models.planet.chronicle.PlanetCodexCategory.icon">icon</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.id" href="#genshin.models.planet.chronicle.PlanetCodexCategory.id">id</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.model_config" href="#genshin.models.planet.chronicle.PlanetCodexCategory.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.name" href="#genshin.models.planet.chronicle.PlanetCodexCategory.name">name</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.total" href="#genshin.models.planet.chronicle.PlanetCodexCategory.total">total</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexCategory.type" href="#genshin.models.planet.chronicle.PlanetCodexCategory.type">type</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetCodexProgress" href="#genshin.models.planet.chronicle.PlanetCodexProgress">PlanetCodexProgress</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexProgress.collected" href="#genshin.models.planet.chronicle.PlanetCodexProgress.collected">collected</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexProgress.model_config" href="#genshin.models.planet.chronicle.PlanetCodexProgress.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexProgress.percent" href="#genshin.models.planet.chronicle.PlanetCodexProgress.percent">percent</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexProgress.total" href="#genshin.models.planet.chronicle.PlanetCodexProgress.total">total</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetCodexType" href="#genshin.models.planet.chronicle.PlanetCodexType">PlanetCodexType</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.CLOTHING" href="#genshin.models.planet.chronicle.PlanetCodexType.CLOTHING">CLOTHING</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.CREATURES" href="#genshin.models.planet.chronicle.PlanetCodexType.CREATURES">CREATURES</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.DISHES" href="#genshin.models.planet.chronicle.PlanetCodexType.DISHES">DISHES</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.FURNITURE" href="#genshin.models.planet.chronicle.PlanetCodexType.FURNITURE">FURNITURE</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.MISCELLANEOUS" href="#genshin.models.planet.chronicle.PlanetCodexType.MISCELLANEOUS">MISCELLANEOUS</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.PLANTS" href="#genshin.models.planet.chronicle.PlanetCodexType.PLANTS">PLANTS</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetCodexType.UNKNOWN" href="#genshin.models.planet.chronicle.PlanetCodexType.UNKNOWN">UNKNOWN</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetStats" href="#genshin.models.planet.chronicle.PlanetStats">PlanetStats</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.chronicle.PlanetStats.achievement" href="#genshin.models.planet.chronicle.PlanetStats.achievement">achievement</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetStats.background" href="#genshin.models.planet.chronicle.PlanetStats.background">background</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetStats.codex" href="#genshin.models.planet.chronicle.PlanetStats.codex">codex</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetStats.model_config" href="#genshin.models.planet.chronicle.PlanetStats.model_config">model_config</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.chronicle.PlanetUser" href="#genshin.models.planet.chronicle.PlanetUser">PlanetUser</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.avatar_id" href="#genshin.models.planet.chronicle.PlanetUser.avatar_id">avatar_id</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.galaxy_name" href="#genshin.models.planet.chronicle.PlanetUser.galaxy_name">galaxy_name</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.galaxy_type" href="#genshin.models.planet.chronicle.PlanetUser.galaxy_type">galaxy_type</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.icon" href="#genshin.models.planet.chronicle.PlanetUser.icon">icon</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.is_online" href="#genshin.models.planet.chronicle.PlanetUser.is_online">is_online</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.last_login_time" href="#genshin.models.planet.chronicle.PlanetUser.last_login_time">last_login_time</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.level" href="#genshin.models.planet.chronicle.PlanetUser.level">level</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.login_days" href="#genshin.models.planet.chronicle.PlanetUser.login_days">login_days</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.main_land_name" href="#genshin.models.planet.chronicle.PlanetUser.main_land_name">main_land_name</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.model_config" href="#genshin.models.planet.chronicle.PlanetUser.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.nickname" href="#genshin.models.planet.chronicle.PlanetUser.nickname">nickname</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.planet_tree_level" href="#genshin.models.planet.chronicle.PlanetUser.planet_tree_level">planet_tree_level</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.register_time" href="#genshin.models.planet.chronicle.PlanetUser.register_time">register_time</a></code></li>
+<li><code><a title="genshin.models.planet.chronicle.PlanetUser.server" href="#genshin.models.planet.chronicle.PlanetUser.server">server</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

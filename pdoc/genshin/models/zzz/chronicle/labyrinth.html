@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>genshin.models.zzz.chronicle.labyrinth API documentation</title>
+<meta name="description" content="Enigma of the Labyrinth models.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>genshin.models.zzz.chronicle.labyrinth</code></h1>
+</header>
+<section id="section-intro">
+<p>Enigma of the Labyrinth models.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge"><code class="flex name class">
+<span>class <span class="ident">LabyrinthBadge</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthBadge(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth badge model.&#34;&#34;&#34;
+
+    id: int = Aliased(&#34;medal_id&#34;)
+    name: str
+    icon: str = Aliased(&#34;medal_icon&#34;)
+    unlocked: bool = Aliased(&#34;unlock&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth badge model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.unlocked"><code class="name">var <span class="ident">unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges"><code class="flex name class">
+<span>class <span class="ident">LabyrinthBadges</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthBadges(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth badge wall model.&#34;&#34;&#34;
+
+    list: typing.Sequence[LabyrinthBadge]
+    unlocked: int = Aliased(&#34;cur&#34;)
+    total: int</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth badge wall model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.list"><code class="name">var <span class="ident">list</span> : Sequence[<a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge">LabyrinthBadge</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.unlocked"><code class="name">var <span class="ident">unlocked</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible"><code class="flex name class">
+<span>class <span class="ident">LabyrinthCollectible</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthCollectible(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth collection showcase item model.&#34;&#34;&#34;
+
+    id: int = Aliased(&#34;goods_id&#34;)
+    name: str
+    icon: str = Aliased(&#34;goods_icon&#34;)
+    count: int = Aliased(&#34;number&#34;)
+    unlocked: bool = Aliased(&#34;unlock&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth collection showcase item model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.count"><code class="name">var <span class="ident">count</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.unlocked"><code class="name">var <span class="ident">unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles"><code class="flex name class">
+<span>class <span class="ident">LabyrinthCollectibles</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthCollectibles(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth collection showcase model.&#34;&#34;&#34;
+
+    list: typing.Sequence[LabyrinthCollectible]
+    unlocked: int = Aliased(&#34;cur&#34;)
+    total: int</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth collection showcase model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.list"><code class="name">var <span class="ident">list</span> : Sequence[<a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible">LabyrinthCollectible</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.unlocked"><code class="name">var <span class="ident">unlocked</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress"><code class="flex name class">
+<span>class <span class="ident">LabyrinthCommissionProgress</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthCommissionProgress(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth weekly commission progress model.&#34;&#34;&#34;
+
+    current: int = Aliased(&#34;cur_duty&#34;)
+    total: int = Aliased(&#34;max_duty&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth weekly commission progress model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.current"><code class="name">var <span class="ident">current</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap"><code class="flex name class">
+<span>class <span class="ident">LabyrinthMap</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthMap(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth map model.&#34;&#34;&#34;
+
+    id: int = Aliased(&#34;map_id&#34;)
+    name: str = Aliased(&#34;map_name&#34;)
+    challenged: bool = Aliased(&#34;is_challenge&#34;)
+    hard_unlocked: bool = Aliased(&#34;hard_unlock&#34;)
+    hell_unlocked: bool = Aliased(&#34;hell_unlock&#34;)
+
+    evacuation_rate: int = Aliased(&#34;leave_percent&#34;)
+    max_extracted: str = Aliased(&#34;max_price&#34;)
+    &#34;&#34;&#34;Abbreviated by the API, e.g. &#39;305.32K&#39;.&#34;&#34;&#34;
+    max_rank: int
+    show_percent: bool = Aliased(&#34;is_show_percent&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth map model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.challenged"><code class="name">var <span class="ident">challenged</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.evacuation_rate"><code class="name">var <span class="ident">evacuation_rate</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hard_unlocked"><code class="name">var <span class="ident">hard_unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hell_unlocked"><code class="name">var <span class="ident">hell_unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_extracted"><code class="name">var <span class="ident">max_extracted</span> : str</code></dt>
+<dd>
+<div class="desc"><p>Abbreviated by the API, e.g. '305.32K'.</p></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_rank"><code class="name">var <span class="ident">max_rank</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.show_percent"><code class="name">var <span class="ident">show_percent</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason"><code class="flex name class">
+<span>class <span class="ident">LabyrinthSeason</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthSeason(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth season model.&#34;&#34;&#34;
+
+    id: int = Aliased(&#34;cur_season_id&#34;)
+    level: int = Aliased(&#34;season_level&#34;)
+    quests: LabyrinthSeasonQuests = Aliased(&#34;season_quest&#34;)
+    coins: LabyrinthSeasonCoins = Aliased(&#34;season_coin&#34;)
+    time_remaining: datetime.timedelta = Aliased(&#34;refresh_time&#34;)
+    stage: int = Aliased(&#34;season_stage&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth season model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.coins"><code class="name">var <span class="ident">coins</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins">LabyrinthSeasonCoins</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.level"><code class="name">var <span class="ident">level</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.quests"><code class="name">var <span class="ident">quests</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests">LabyrinthSeasonQuests</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.stage"><code class="name">var <span class="ident">stage</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.time_remaining"><code class="name">var <span class="ident">time_remaining</span> : datetime.timedelta</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins"><code class="flex name class">
+<span>class <span class="ident">LabyrinthSeasonCoins</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthSeasonCoins(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth season coin progress model.&#34;&#34;&#34;
+
+    current: int = Aliased(&#34;cur_coin&#34;)
+    total: int = Aliased(&#34;max_coin&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth season coin progress model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.current"><code class="name">var <span class="ident">current</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests"><code class="flex name class">
+<span>class <span class="ident">LabyrinthSeasonQuests</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthSeasonQuests(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth season quest progress model.&#34;&#34;&#34;
+
+    current: int = Aliased(&#34;cur_quest&#34;)
+    total: int = Aliased(&#34;max_quest&#34;)</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth season quest progress model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.current"><code class="name">var <span class="ident">current</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary"><code class="flex name class">
+<span>class <span class="ident">LabyrinthSummary</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class LabyrinthSummary(APIModel):
+    &#34;&#34;&#34;Enigma of the Labyrinth summary model.&#34;&#34;&#34;
+
+    nickname: str = Aliased(&#34;nick_name&#34;)
+    icon: str = Aliased(&#34;avatar_icon&#34;)
+
+    unlocked: bool = Aliased(&#34;abyss_unlock&#34;)
+    weekly_time_remaining: datetime.timedelta = Aliased(&#34;refresh_time&#34;)
+    weekly_commissions: typing.Optional[LabyrinthCommissionProgress] = Aliased(&#34;abyss_duty&#34;, default=None)
+
+    # These three are display strings: the API abbreviates large numbers, e.g. &#39;478.35K&#39;.
+    total_extracted: str = Aliased(&#34;collect_total_value&#34;)
+    z_rank_valuables: str = Aliased(&#34;big_red_num&#34;)
+    million_evacuations: str = Aliased(&#34;millions_evacuations&#34;)
+
+    max_rank: int
+    show_percent: bool = Aliased(&#34;is_show_percent&#34;)
+
+    season_unlocked: bool = Aliased(&#34;season_unlock&#34;)
+    season: LabyrinthSeason = Aliased(&#34;season_data&#34;)
+
+    maps: typing.Sequence[LabyrinthMap] = Aliased(&#34;map_list&#34;)
+    badges: LabyrinthBadges
+    collectibles: LabyrinthCollectibles
+
+    @pydantic.model_validator(mode=&#34;before&#34;)
+    @classmethod
+    def __unnest_collection_data(cls, values: dict[str, typing.Any]) -&gt; dict[str, typing.Any]:
+        if &#34;collection_data&#34; not in values:
+            return values
+        collection = values.pop(&#34;collection_data&#34;)
+        return {**values, &#34;badges&#34;: collection[&#34;medal_data&#34;], &#34;collectibles&#34;: collection[&#34;goods_data&#34;]}</code></pre>
+</details>
+<div class="desc"><p>Enigma of the Labyrinth summary model.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.badges"><code class="name">var <span class="ident">badges</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges">LabyrinthBadges</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.collectibles"><code class="name">var <span class="ident">collectibles</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles">LabyrinthCollectibles</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.maps"><code class="name">var <span class="ident">maps</span> : Sequence[<a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap">LabyrinthMap</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.max_rank"><code class="name">var <span class="ident">max_rank</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.million_evacuations"><code class="name">var <span class="ident">million_evacuations</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.nickname"><code class="name">var <span class="ident">nickname</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season"><code class="name">var <span class="ident">season</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason">LabyrinthSeason</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season_unlocked"><code class="name">var <span class="ident">season_unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.show_percent"><code class="name">var <span class="ident">show_percent</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.total_extracted"><code class="name">var <span class="ident">total_extracted</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.unlocked"><code class="name">var <span class="ident">unlocked</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_commissions"><code class="name">var <span class="ident">weekly_commissions</span> : <a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress">LabyrinthCommissionProgress</a> | None</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_time_remaining"><code class="name">var <span class="ident">weekly_time_remaining</span> : datetime.timedelta</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.z_rank_valuables"><code class="name">var <span class="ident">z_rank_valuables</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="genshin.models.zzz.chronicle" href="index.html">genshin.models.zzz.chronicle</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge">LabyrinthBadge</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.icon" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.icon">icon</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.id" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.id">id</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.name" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.name">name</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadge.unlocked">unlocked</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges">LabyrinthBadges</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.list" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.list">list</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.total" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.total">total</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthBadges.unlocked">unlocked</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible">LabyrinthCollectible</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.count" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.count">count</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.icon" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.icon">icon</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.id" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.id">id</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.name" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.name">name</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectible.unlocked">unlocked</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles">LabyrinthCollectibles</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.list" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.list">list</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.total" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.total">total</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCollectibles.unlocked">unlocked</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress">LabyrinthCommissionProgress</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.current" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.current">current</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.total" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthCommissionProgress.total">total</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap">LabyrinthMap</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.challenged" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.challenged">challenged</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.evacuation_rate" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.evacuation_rate">evacuation_rate</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hard_unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hard_unlocked">hard_unlocked</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hell_unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.hell_unlocked">hell_unlocked</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.id" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.id">id</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_extracted" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_extracted">max_extracted</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_rank" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.max_rank">max_rank</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.name" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.name">name</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.show_percent" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthMap.show_percent">show_percent</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason">LabyrinthSeason</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.coins" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.coins">coins</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.id" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.id">id</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.level" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.level">level</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.quests" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.quests">quests</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.stage" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.stage">stage</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.time_remaining" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeason.time_remaining">time_remaining</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins">LabyrinthSeasonCoins</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.current" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.current">current</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.total" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonCoins.total">total</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests">LabyrinthSeasonQuests</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.current" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.current">current</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.total" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSeasonQuests.total">total</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary">LabyrinthSummary</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.badges" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.badges">badges</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.collectibles" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.collectibles">collectibles</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.icon" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.icon">icon</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.maps" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.maps">maps</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.max_rank" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.max_rank">max_rank</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.million_evacuations" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.million_evacuations">million_evacuations</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.model_config" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.nickname" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.nickname">nickname</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season">season</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season_unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.season_unlocked">season_unlocked</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.show_percent" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.show_percent">show_percent</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.total_extracted" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.total_extracted">total_extracted</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.unlocked" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.unlocked">unlocked</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_commissions" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_commissions">weekly_commissions</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_time_remaining" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.weekly_time_remaining">weekly_time_remaining</a></code></li>
+<li><code><a title="genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.z_rank_valuables" href="#genshin.models.zzz.chronicle.labyrinth.LabyrinthSummary.z_rank_valuables">z_rank_valuables</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>
