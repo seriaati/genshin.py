@@ -13,6 +13,7 @@ from genshin.models.model import Aliased, APIModel, Unique
 
 __all__ = [
     "FullHoyolabUser",
+    "GameServer",
     "Gender",
     "GenshinAccount",
     "HoyolabUserCertification",
@@ -24,6 +25,13 @@ __all__ = [
     "RecordCardSettingType",
     "UserInfo",
 ]
+
+
+class GameServer(APIModel):
+    """Server of a game."""
+
+    server: str = Aliased("region")
+    name: str
 
 
 class GenshinAccount(APIModel):

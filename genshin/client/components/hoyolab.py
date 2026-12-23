@@ -306,6 +306,82 @@ class HoyolabClient(base.BaseClient):
         )
 
     @base.region_specific(types.Region.OVERSEAS)
+    async def get_game_servers(self, game: typing.Optional[types.Game] = None) -> typing.Sequence[models.GameServer]:
+        """Get a list of servers of a game, this endpoint doesn't require cookies.
+
+        Args:
+            game: The game to get the servers of. Defaults to the default game.
+
+        Returns:
+            The servers of the game, their names are always in English.
+        """
+        game = game or self.default_game
+        if game is None:
+            raise RuntimeError("No default game set.")
+
+        data = await self.request(
+            routes.GET_ALL_REGIONS_URL.get_url(),
+            params=dict(game_biz=utility.get_prod_game_biz(self.region, game)),
+        )
+        return [models.GameServer(**i) for i in data["list"]]
+
+    @base.region_specific(types.Region.OVERSEAS)
+    @managers.no_multi
+    async def get_server_account(
+        self, server: str, *, game: typing.Optional[types.Game] = None
+    ) -> typing.Optional[models.GenshinAccount]:
+        """Get the account the currently logged-in user has on a server of a game.
+
+        Args:
+            server: The server to look for an account on, see `get_game_servers`.
+            game: The game to get the account of. Defaults to the default game.
+
+        Returns:
+            The account on the server, None if the user doesn't have one.
+        """
+        game = game or self.default_game
+        if game is None:
+            raise RuntimeError("No default game set.")
+
+        data = await self.request(
+            routes.GET_USER_GAME_ROLES_BY_LTOKEN_URL.get_url(),
+            params=dict(game_biz=utility.get_prod_game_biz(self.region, game), region=server),
+        )
+        return models.GenshinAccount(**data["list"][0]) if data["list"] else None
+
+    @base.region_specific(types.Region.OVERSEAS)
+    @managers.no_multi
+    async def bind_mimo_account(
+        self, uid: int, *, version_id: typing.Optional[int] = None, lang: typing.Optional[str] = None
+    ) -> None:
+        """Bind a Genshin Impact account to Traveling Mimo (Hilichurl's Workshop).
+
+        Genshin Impact only allows one game account per HoYoverse account to take part in the event,
+        the currently bound account is available as `MimoGame.bound_uid`. Other games don't need this.
+
+        Args:
+            uid: The UID of the Genshin Impact account to bind, see `get_server_account`.
+            version_id: The version ID of the event. Fetched from the API if not provided.
+            lang: The language to use.
+        """
+        game_id = 2
+        if version_id is None:
+            index = await self._request_mimo("index", params=dict(game_id=game_id, lang=lang or self.lang))
+            version_id = index["act_list"][0]["act_info"]["version_id"]
+
+        await self.request(
+            routes.MIMO_URL.get_url() / "qiuqiu/bind_game_info",
+            method="POST",
+            params=dict(lang=lang or self.lang),
+            data=dict(
+                uid=str(uid),
+                region=utility.recognize_genshin_server(uid),
+                game_id=game_id,
+                version_id=version_id,
+            ),
+        )
+
+    @base.region_specific(types.Region.OVERSEAS)
     async def get_mimo_games(self, *, lang: typing.Optional[str] = None) -> typing.Sequence[models.MimoGame]:
         """Get a list of Traveling Mimo games."""
         data = await self._request_mimo("index", params=dict(lang=lang or self.lang))
@@ -313,7 +389,7 @@ class HoyolabClient(base.BaseClient):
             raise RuntimeError("No default game set.")
 
         if self.game is types.Game.GENSHIN:
-            return [models.MimoGame(**i["act_info"]) for i in data["act_list"]]
+            return [models.MimoGame(**{**i, **i["act_info"]}) for i in data["act_list"]]
         return [models.MimoGame(**i) for i in data["list"]]
 
     @base.region_specific(types.Region.OVERSEAS)

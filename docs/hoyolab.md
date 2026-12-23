@@ -23,6 +23,17 @@ await client.redeem_code("GENSHINGIFT")
 ```
 
 ```py
+# choose which genshin account takes part in traveling mimo (hilichurl's workshop)
+client.default_game = genshin.Game.GENSHIN
+(mimo,) = await client.get_mimo_games()
+
+if mimo.bound_uid is None:
+    account = await client.get_server_account("os_asia")
+    if account is not None:
+        await client.bind_mimo_account(account.uid)
+```
+
+```py
 # search users
 users = await client.search_users("sadru")
 print(users[0].hoyolab_id)

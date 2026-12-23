@@ -99,6 +99,16 @@ class MimoGame(APIModel):
     start_time: TZDateTime
     end_time: TZDateTime
 
+    bound_uid: typing.Optional[int] = Aliased("uid", default=None)
+    """UID of the game account bound to the event, only available for Genshin Impact."""
+    bound_server: typing.Optional[str] = Aliased("region", default=None)
+    """Server of the game account bound to the event, only available for Genshin Impact."""
+
+    @pydantic.field_validator("bound_uid", "bound_server", mode="before")
+    def __transform_unbound(cls, v: typing.Optional[str]) -> typing.Optional[str]:
+        # The API returns "0" as the uid and "" as the region when no account is bound.
+        return None if v in {"0", ""} else v
+
     @property
     def game(self) -> typing.Union[typing.Literal["hoyolab"], types.Game, int]:
         if self.id == 5:

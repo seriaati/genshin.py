@@ -25,9 +25,11 @@ __all__ = [
     "DETAIL_LEDGER_URL",
     "GACHA_URL",
     "GEN_AUTHKEY_URL",
+    "GET_ALL_REGIONS_URL",
     "GET_COOKIE_TOKEN_BY_GAME_TOKEN_URL",
     "GET_FP_URL",
     "GET_STOKEN_BY_GAME_TOKEN_URL",
+    "GET_USER_GAME_ROLES_BY_LTOKEN_URL",
     "GET_USER_REGION_URL",
     "HK4E_URL",
     "HKRPG_URL",
@@ -345,6 +347,8 @@ GAME_LOGIN_URL = GameRoute(
 GET_USER_REGION_URL = Route(
     "https://api-account-os.hoyoverse.com/account/binding/api/getUserGameRolesOfRegionByCookieToken"
 )
+GET_ALL_REGIONS_URL = Route("https://api-account-os.hoyolab.com/account/binding/api/getAllRegions")
+GET_USER_GAME_ROLES_BY_LTOKEN_URL = Route("https://api-account-os.hoyolab.com/binding/api/getUserGameRolesByLtoken")
 GEN_AUTHKEY_URL = Route("https://api-account-os.hoyoverse.com/binding/api/genAuthKeyByCookieToken")
 GET_FP_URL = InternationalRoute(
     overseas="https://sg-public-data-api.hoyoverse.com/device-fp/api/getFp",
