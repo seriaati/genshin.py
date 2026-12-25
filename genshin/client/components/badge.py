@@ -16,6 +16,7 @@ __all__ = ("BadgeLoginClient",)
 BADGE_TOKEN_COOKIES: typing.Mapping[types.Game, str] = {
     types.Game.ZZZ: "e_nap_token",
     types.Game.STARRAIL: "e_hkrpg_token",
+    types.Game.PETIT_PLANET: "e_hyg_token",
 }
 """Name of the cookie set by the badge login for each game."""
 
@@ -72,6 +73,13 @@ class BadgeLoginClient(base.BaseClient):
                 self.custom_headers["x-rpc-device_id"] = self._suppressed_device_id
                 self._suppressed_device_id = None
 
+    def _get_badge_token(self, game: types.Game) -> typing.Optional[str]:
+        """Get the current badge token of a game."""
+        cookies = getattr(self.cookie_manager, "cookies", None)
+        if not isinstance(cookies, dict):
+            return None
+        return typing.cast("typing.Optional[str]", cookies.get(BADGE_TOKEN_COOKIES[game]))
+
     async def _badge_login(
         self,
         game: types.Game,
@@ -79,6 +87,7 @@ class BadgeLoginClient(base.BaseClient):
         *,
         lang: typing.Optional[str] = None,
         stale_token: typing.Optional[str] = None,
+        server: typing.Optional[str] = None,
     ) -> None:
         """Obtain the badge token cookie for a game.
 
@@ -113,9 +122,16 @@ class BadgeLoginClient(base.BaseClient):
                 for key in (BADGE_TOKEN_COOKIES[game], "e_lrsag", "SERVERID", "SERVERCORSID"):
                     cookies.pop(key, None)
 
-            await self._do_badge_login(game, uid, lang=lang)
+            await self._do_badge_login(game, uid, lang=lang, server=server)
 
-    async def _do_badge_login(self, game: types.Game, uid: int, *, lang: typing.Optional[str] = None) -> None:
+    async def _do_badge_login(
+        self,
+        game: types.Game,
+        uid: int,
+        *,
+        lang: typing.Optional[str] = None,
+        server: typing.Optional[str] = None,
+    ) -> None:
         """Perform the badge login request (must be called while holding the login lock).
 
         The badge login authenticates with the cookie token, which is invalidated whenever
@@ -124,11 +140,11 @@ class BadgeLoginClient(base.BaseClient):
         minted from it and the login is retried once.
         """
         lang = lang or self.lang
-        region = utility.recognize_region(uid, game=game) or types.Region.OVERSEAS
+        region = utility.recognize_region(uid, game=game) or self.region
         body = {
             "game_biz": utility.get_prod_game_biz(region, game),
             "lang": lang,
-            "region": utility.recognize_server(uid, game),
+            "region": server or utility.recognize_server(uid, game),
             "uid": str(uid),
         }
         url = routes.BADGE_LOGIN_URL.get_url(region)
@@ -154,6 +170,7 @@ class BadgeLoginClient(base.BaseClient):
         params: typing.Optional[typing.Mapping[str, typing.Any]] = None,
         data: typing.Any = None,
         suppress_device_id: bool = False,
+        server: typing.Optional[str] = None,
     ) -> typing.Mapping[str, typing.Any]:
         """Make a request authenticated by a badge token.
 
@@ -161,14 +178,14 @@ class BadgeLoginClient(base.BaseClient):
         requests. A fresh login is only performed when the token is missing, or when the
         server rejects it with an ``InvalidCookies`` (-100) error, after which the request
         is retried once. ``suppress_device_id`` strips the ``x-rpc-device_id`` header for
-        tools that reject it.
+        tools that reject it. ``server`` is required for games whose server can't be
+        recognized from the UID.
         """
-        cookies = getattr(self.cookie_manager, "cookies", None)
-        if not (isinstance(cookies, dict) and cookies.get(BADGE_TOKEN_COOKIES[game])):
-            await self._badge_login(game, uid, lang=lang)
+        if not self._get_badge_token(game):
+            await self._badge_login(game, uid, lang=lang, server=server)
 
         lang = lang or self.lang
-        region = utility.recognize_region(uid, game=game) or types.Region.OVERSEAS
+        region = utility.recognize_region(uid, game=game) or self.region
         headers = self._badge_headers(region, lang=lang, data=data, params=params)
         suppress = self._suppress_device_id if suppress_device_id else contextlib.nullcontext
 
@@ -176,11 +193,7 @@ class BadgeLoginClient(base.BaseClient):
             with suppress():
                 return await self.request(url, method=method, params=params, data=data, headers=headers)
         except errors.InvalidCookies:
-            stale_token = (
-                typing.cast("typing.Optional[str]", cookies.get(BADGE_TOKEN_COOKIES[game]))
-                if isinstance(cookies, dict)
-                else None
-            )
-            await self._badge_login(game, uid, lang=lang, stale_token=stale_token)
+            stale_token = self._get_badge_token(game)
+            await self._badge_login(game, uid, lang=lang, stale_token=stale_token, server=server)
             with suppress():
                 return await self.request(url, method=method, params=params, data=data, headers=headers)
