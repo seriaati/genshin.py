@@ -362,6 +362,11 @@ HSR_LINEUP_SIMULATOR_URL = Route("https://sg-public-api.hoyolab.com/event/rpgsim
 CARD_PLAZA_URL = Route("https://sg-act-public-api.hoyolab.com/event/cardsquare")
 BOULEUTERION_URL = Route("https://sg-act-public-api.hoyolab.com/bouleuterion_v2/v1")
 
+HYG_MARKET_URL = InternationalRoute(
+    overseas="https://sg-act-public-api.hoyolab.com/event/hyg_wet_market",
+    chinese="https://api-takumi.mihoyo.com/event/hyg_wet_market",
+)
+
 HKRPG_GACHA_RECORD_URL = InternationalRoute(
     overseas="https://sg-act-public-api.hoyolab.com/event/rpg_gacha_record",
     chinese="https://api-takumi.mihoyo.com/event/rpg_gacha_record",

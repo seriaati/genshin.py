@@ -12,6 +12,7 @@ from .components import (
     hsr_lineup,
     hsr_warp_records,
     lineup,
+    planet_market,
     teapot,
     transaction,
     wiki,
@@ -35,5 +36,6 @@ class Client(
     auth.AuthClient,
     hsr_lineup.HSRLineupClient,
     hsr_warp_records.HSRWarpRecordsClient,
+    planet_market.PlanetMarketClient,
 ):
     """A simple HTTP client for API endpoints."""
