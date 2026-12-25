@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>genshin.models.genshin.daily API documentation</title>
+<meta name="description" content="Daily reward models.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>genshin.models.genshin.daily</code></h1>
+</header>
+<section id="section-intro">
+<p>Daily reward models.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward"><code class="flex name class">
+<span>class <span class="ident">ClaimedDailyReward</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class ClaimedDailyReward(APIModel, Unique):
+    &#34;&#34;&#34;Claimed daily reward.&#34;&#34;&#34;
+
+    id: int
+    name: str
+    amount: int = Aliased(&#34;cnt&#34;)
+    icon: str = Aliased(&#34;img&#34;)
+    time: TZDateTime = Aliased(&#34;created_at&#34;)</code></pre>
+</details>
+<div class="desc"><p>Claimed daily reward.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.amount"><code class="name">var <span class="ident">amount</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.ClaimedDailyReward.time"><code class="name">var <span class="ident">time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyReward"><code class="flex name class">
+<span>class <span class="ident">DailyReward</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyReward(APIModel):
+    &#34;&#34;&#34;Claimable daily reward.&#34;&#34;&#34;
+
+    name: str
+    amount: int = Aliased(&#34;cnt&#34;, default=0)
+    icon: str</code></pre>
+</details>
+<div class="desc"><p>Claimable daily reward.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyReward.amount"><code class="name">var <span class="ident">amount</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyReward.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyReward.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyReward.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardInfo"><code class="flex name class">
+<span>class <span class="ident">DailyRewardInfo</span></span>
+<span>(</span><span>signed_in: bool, claimed_rewards: int)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardInfo(typing.NamedTuple):
+    &#34;&#34;&#34;Information about the current daily reward status.&#34;&#34;&#34;
+
+    signed_in: bool
+    claimed_rewards: int
+
+    @property
+    def missed_rewards(self) -&gt; int:
+        now = datetime.datetime.now(CN_TIMEZONE)
+        return now.day - self.claimed_rewards</code></pre>
+</details>
+<div class="desc"><p>Information about the current daily reward status.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>builtins.tuple</li>
+</ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardInfo.claimed_rewards"><code class="name">var <span class="ident">claimed_rewards</span> : int</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardInfo(typing.NamedTuple):
+    &#34;&#34;&#34;Information about the current daily reward status.&#34;&#34;&#34;
+
+    signed_in: bool
+    claimed_rewards: int
+
+    @property
+    def missed_rewards(self) -&gt; int:
+        now = datetime.datetime.now(CN_TIMEZONE)
+        return now.day - self.claimed_rewards</code></pre>
+</details>
+<div class="desc"><p>Alias for field number 1</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardInfo.missed_rewards"><code class="name">prop <span class="ident">missed_rewards</span> : int</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def missed_rewards(self) -&gt; int:
+    now = datetime.datetime.now(CN_TIMEZONE)
+    return now.day - self.claimed_rewards</code></pre>
+</details>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardInfo.signed_in"><code class="name">var <span class="ident">signed_in</span> : bool</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardInfo(typing.NamedTuple):
+    &#34;&#34;&#34;Information about the current daily reward status.&#34;&#34;&#34;
+
+    signed_in: bool
+    claimed_rewards: int
+
+    @property
+    def missed_rewards(self) -&gt; int:
+        now = datetime.datetime.now(CN_TIMEZONE)
+        return now.day - self.claimed_rewards</code></pre>
+</details>
+<div class="desc"><p>Alias for field number 0</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo"><code class="flex name class">
+<span>class <span class="ident">DailyRewardResignInfo</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardResignInfo(APIModel):
+    &#34;&#34;&#34;Make-up (resign) status of the daily check-in for the current month.&#34;&#34;&#34;
+
+    missed_days: int = Aliased(&#34;sign_cnt_missed&#34;, default=0)
+    resigns_today: int = Aliased(&#34;resign_cnt_daily&#34;, default=0)
+    resigns_this_month: int = Aliased(&#34;resign_cnt_monthly&#34;, default=0)
+    daily_limit: int = Aliased(&#34;resign_limit_daily&#34;, default=0)
+    monthly_limit: int = Aliased(&#34;resign_limit_monthly&#34;, default=0)
+    cards: int = Aliased(&#34;quality_cnt&#34;, default=0)
+    cards_this_month: int = Aliased(&#34;month_quality_cnt&#34;, default=0)
+    cost: int = 1
+    signed_in: bool = Aliased(&#34;signed&#34;, default=False)
+    claimed_rewards: int = Aliased(&#34;sign_cnt&#34;, default=0)
+
+    @property
+    def cards_available(self) -&gt; int:
+        &#34;&#34;&#34;Make-up cards that can be spent right now.
+
+        The Genshin page reads ``quality_cnt``; the luna pages (ZZZ, HSR...) compute
+        ``month_quality_cnt - resign_cnt_monthly`` instead, so fall back to that.
+        &#34;&#34;&#34;
+        if self.cards:
+            return self.cards
+        return max(self.cards_this_month - self.resigns_this_month, 0)
+
+    @property
+    def daily_limit_reached(self) -&gt; bool:
+        return self.resigns_today &gt;= self.daily_limit
+
+    @property
+    def monthly_limit_reached(self) -&gt; bool:
+        return self.resigns_this_month &gt;= self.monthly_limit
+
+    @property
+    def can_resign(self) -&gt; bool:
+        &#34;&#34;&#34;Whether a missed day can be made up right now.&#34;&#34;&#34;
+        return (
+            self.missed_days &gt; 0
+            and self.cards_available &gt;= self.cost
+            and not self.daily_limit_reached
+            and not self.monthly_limit_reached
+        )</code></pre>
+</details>
+<div class="desc"><p>Make-up (resign) status of the daily check-in for the current month.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.cards"><code class="name">var <span class="ident">cards</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.cards_this_month"><code class="name">var <span class="ident">cards_this_month</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.claimed_rewards"><code class="name">var <span class="ident">claimed_rewards</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.cost"><code class="name">var <span class="ident">cost</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit"><code class="name">var <span class="ident">daily_limit</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.missed_days"><code class="name">var <span class="ident">missed_days</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit"><code class="name">var <span class="ident">monthly_limit</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.resigns_this_month"><code class="name">var <span class="ident">resigns_this_month</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.resigns_today"><code class="name">var <span class="ident">resigns_today</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.signed_in"><code class="name">var <span class="ident">signed_in</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Instance variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.can_resign"><code class="name">prop <span class="ident">can_resign</span> : bool</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def can_resign(self) -&gt; bool:
+    &#34;&#34;&#34;Whether a missed day can be made up right now.&#34;&#34;&#34;
+    return (
+        self.missed_days &gt; 0
+        and self.cards_available &gt;= self.cost
+        and not self.daily_limit_reached
+        and not self.monthly_limit_reached
+    )</code></pre>
+</details>
+<div class="desc"><p>Whether a missed day can be made up right now.</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.cards_available"><code class="name">prop <span class="ident">cards_available</span> : int</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def cards_available(self) -&gt; int:
+    &#34;&#34;&#34;Make-up cards that can be spent right now.
+
+    The Genshin page reads ``quality_cnt``; the luna pages (ZZZ, HSR...) compute
+    ``month_quality_cnt - resign_cnt_monthly`` instead, so fall back to that.
+    &#34;&#34;&#34;
+    if self.cards:
+        return self.cards
+    return max(self.cards_this_month - self.resigns_this_month, 0)</code></pre>
+</details>
+<div class="desc"><p>Make-up cards that can be spent right now.</p>
+<p>The Genshin page reads <code>quality_cnt</code>; the luna pages (ZZZ, HSR&hellip;) compute
+<code>month_quality_cnt - resign_cnt_monthly</code> instead, so fall back to that.</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit_reached"><code class="name">prop <span class="ident">daily_limit_reached</span> : bool</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def daily_limit_reached(self) -&gt; bool:
+    return self.resigns_today &gt;= self.daily_limit</code></pre>
+</details>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit_reached"><code class="name">prop <span class="ident">monthly_limit_reached</span> : bool</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@property
+def monthly_limit_reached(self) -&gt; bool:
+    return self.resigns_this_month &gt;= self.monthly_limit</code></pre>
+</details>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask"><code class="flex name class">
+<span>class <span class="ident">DailyRewardTask</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardTask(APIModel, Unique):
+    &#34;&#34;&#34;Task that gives make-up cards for the daily check-in.&#34;&#34;&#34;
+
+    id: int
+    name: str
+    status: typing.Union[DailyRewardTaskStatus, str]
+    type: typing.Union[DailyRewardTaskType, str]
+    jump_url: str = &#34;&#34;
+    current: int = 0
+    total: int = 0
+
+    @pydantic.field_validator(&#34;status&#34;, mode=&#34;before&#34;)
+    def __parse_status(cls, v: str) -&gt; typing.Union[DailyRewardTaskStatus, str]:
+        return prevent_enum_error(v, DailyRewardTaskStatus)
+
+    @pydantic.field_validator(&#34;type&#34;, mode=&#34;before&#34;)
+    def __parse_type(cls, v: str) -&gt; typing.Union[DailyRewardTaskType, str]:
+        return prevent_enum_error(v, DailyRewardTaskType)</code></pre>
+</details>
+<div class="desc"><p>Task that gives make-up cards for the daily check-in.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.current"><code class="name">var <span class="ident">current</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.jump_url"><code class="name">var <span class="ident">jump_url</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.status"><code class="name">var <span class="ident">status</span> : <a title="genshin.models.genshin.daily.DailyRewardTaskStatus" href="#genshin.models.genshin.daily.DailyRewardTaskStatus">DailyRewardTaskStatus</a> | str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.total"><code class="name">var <span class="ident">total</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTask.type"><code class="name">var <span class="ident">type</span> : <a title="genshin.models.genshin.daily.DailyRewardTaskType" href="#genshin.models.genshin.daily.DailyRewardTaskType">DailyRewardTaskType</a> | str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskStatus"><code class="flex name class">
+<span>class <span class="ident">DailyRewardTaskStatus</span></span>
+<span>(</span><span>value, names=None, *, module=None, qualname=None, type=None, start=1)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardTaskStatus(str, enum.Enum):
+    &#34;&#34;&#34;Status of a make-up card task.&#34;&#34;&#34;
+
+    UNFINISHED = &#34;TT_Ready&#34;
+    &#34;&#34;&#34;Not done yet.&#34;&#34;&#34;
+
+    FINISHED = &#34;TT_Done&#34;
+    &#34;&#34;&#34;Done, the make-up card can be claimed.&#34;&#34;&#34;
+
+    CLAIMED = &#34;TT_Award&#34;
+    &#34;&#34;&#34;Done and the make-up card was already claimed.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Status of a make-up card task.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>builtins.str</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskStatus.CLAIMED"><code class="name">var <span class="ident">CLAIMED</span></code></dt>
+<dd>
+<div class="desc"><p>Done and the make-up card was already claimed.</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskStatus.FINISHED"><code class="name">var <span class="ident">FINISHED</span></code></dt>
+<dd>
+<div class="desc"><p>Done, the make-up card can be claimed.</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskStatus.UNFINISHED"><code class="name">var <span class="ident">UNFINISHED</span></code></dt>
+<dd>
+<div class="desc"><p>Not done yet.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskType"><code class="flex name class">
+<span>class <span class="ident">DailyRewardTaskType</span></span>
+<span>(</span><span>value, names=None, *, module=None, qualname=None, type=None, start=1)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class DailyRewardTaskType(str, enum.Enum):
+    &#34;&#34;&#34;Type of a make-up card task.&#34;&#34;&#34;
+
+    JUMP = &#34;TT_JUMP&#34;
+    &#34;&#34;&#34;Visit a page; completed by reporting it with ``complete_daily_reward_task``.&#34;&#34;&#34;
+
+    BBS = &#34;TT_BBS&#34;
+    &#34;&#34;&#34;Do something on HoYoLAB (post, like...); can&#39;t be completed through the API.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Type of a make-up card task.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>builtins.str</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskType.BBS"><code class="name">var <span class="ident">BBS</span></code></dt>
+<dd>
+<div class="desc"><p>Do something on HoYoLAB (post, like&hellip;); can't be completed through the API.</p></div>
+</dd>
+<dt id="genshin.models.genshin.daily.DailyRewardTaskType.JUMP"><code class="name">var <span class="ident">JUMP</span></code></dt>
+<dd>
+<div class="desc"><p>Visit a page; completed by reporting it with <code>complete_daily_reward_task</code>.</p></div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="genshin.models.genshin" href="index.html">genshin.models.genshin</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.ClaimedDailyReward" href="#genshin.models.genshin.daily.ClaimedDailyReward">ClaimedDailyReward</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.amount" href="#genshin.models.genshin.daily.ClaimedDailyReward.amount">amount</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.icon" href="#genshin.models.genshin.daily.ClaimedDailyReward.icon">icon</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.id" href="#genshin.models.genshin.daily.ClaimedDailyReward.id">id</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.model_config" href="#genshin.models.genshin.daily.ClaimedDailyReward.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.name" href="#genshin.models.genshin.daily.ClaimedDailyReward.name">name</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.ClaimedDailyReward.time" href="#genshin.models.genshin.daily.ClaimedDailyReward.time">time</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyReward" href="#genshin.models.genshin.daily.DailyReward">DailyReward</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.genshin.daily.DailyReward.amount" href="#genshin.models.genshin.daily.DailyReward.amount">amount</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyReward.icon" href="#genshin.models.genshin.daily.DailyReward.icon">icon</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyReward.model_config" href="#genshin.models.genshin.daily.DailyReward.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyReward.name" href="#genshin.models.genshin.daily.DailyReward.name">name</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyRewardInfo" href="#genshin.models.genshin.daily.DailyRewardInfo">DailyRewardInfo</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.genshin.daily.DailyRewardInfo.claimed_rewards" href="#genshin.models.genshin.daily.DailyRewardInfo.claimed_rewards">claimed_rewards</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardInfo.missed_rewards" href="#genshin.models.genshin.daily.DailyRewardInfo.missed_rewards">missed_rewards</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardInfo.signed_in" href="#genshin.models.genshin.daily.DailyRewardInfo.signed_in">signed_in</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo" href="#genshin.models.genshin.daily.DailyRewardResignInfo">DailyRewardResignInfo</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.can_resign" href="#genshin.models.genshin.daily.DailyRewardResignInfo.can_resign">can_resign</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.cards" href="#genshin.models.genshin.daily.DailyRewardResignInfo.cards">cards</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.cards_available" href="#genshin.models.genshin.daily.DailyRewardResignInfo.cards_available">cards_available</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.cards_this_month" href="#genshin.models.genshin.daily.DailyRewardResignInfo.cards_this_month">cards_this_month</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.claimed_rewards" href="#genshin.models.genshin.daily.DailyRewardResignInfo.claimed_rewards">claimed_rewards</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.cost" href="#genshin.models.genshin.daily.DailyRewardResignInfo.cost">cost</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit" href="#genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit">daily_limit</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit_reached" href="#genshin.models.genshin.daily.DailyRewardResignInfo.daily_limit_reached">daily_limit_reached</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.missed_days" href="#genshin.models.genshin.daily.DailyRewardResignInfo.missed_days">missed_days</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.model_config" href="#genshin.models.genshin.daily.DailyRewardResignInfo.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit" href="#genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit">monthly_limit</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit_reached" href="#genshin.models.genshin.daily.DailyRewardResignInfo.monthly_limit_reached">monthly_limit_reached</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.resigns_this_month" href="#genshin.models.genshin.daily.DailyRewardResignInfo.resigns_this_month">resigns_this_month</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.resigns_today" href="#genshin.models.genshin.daily.DailyRewardResignInfo.resigns_today">resigns_today</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardResignInfo.signed_in" href="#genshin.models.genshin.daily.DailyRewardResignInfo.signed_in">signed_in</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyRewardTask" href="#genshin.models.genshin.daily.DailyRewardTask">DailyRewardTask</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.current" href="#genshin.models.genshin.daily.DailyRewardTask.current">current</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.id" href="#genshin.models.genshin.daily.DailyRewardTask.id">id</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.jump_url" href="#genshin.models.genshin.daily.DailyRewardTask.jump_url">jump_url</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.model_config" href="#genshin.models.genshin.daily.DailyRewardTask.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.name" href="#genshin.models.genshin.daily.DailyRewardTask.name">name</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.status" href="#genshin.models.genshin.daily.DailyRewardTask.status">status</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.total" href="#genshin.models.genshin.daily.DailyRewardTask.total">total</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTask.type" href="#genshin.models.genshin.daily.DailyRewardTask.type">type</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyRewardTaskStatus" href="#genshin.models.genshin.daily.DailyRewardTaskStatus">DailyRewardTaskStatus</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTaskStatus.CLAIMED" href="#genshin.models.genshin.daily.DailyRewardTaskStatus.CLAIMED">CLAIMED</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTaskStatus.FINISHED" href="#genshin.models.genshin.daily.DailyRewardTaskStatus.FINISHED">FINISHED</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTaskStatus.UNFINISHED" href="#genshin.models.genshin.daily.DailyRewardTaskStatus.UNFINISHED">UNFINISHED</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.genshin.daily.DailyRewardTaskType" href="#genshin.models.genshin.daily.DailyRewardTaskType">DailyRewardTaskType</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTaskType.BBS" href="#genshin.models.genshin.daily.DailyRewardTaskType.BBS">BBS</a></code></li>
+<li><code><a title="genshin.models.genshin.daily.DailyRewardTaskType.JUMP" href="#genshin.models.genshin.daily.DailyRewardTaskType.JUMP">JUMP</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

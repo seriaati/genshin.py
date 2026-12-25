@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>genshin.models.planet.market API documentation</title>
+<meta name="description" content="Petit Planet Starmigo Market models.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>genshin.models.planet.market</code></h1>
+</header>
+<section id="section-intro">
+<p>Petit Planet Starmigo Market models.</p>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="genshin.models.planet.market.PlanetGreenmarketBoard"><code class="flex name class">
+<span>class <span class="ident">PlanetGreenmarketBoard</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetGreenmarketBoard(APIModel):
+    &#34;&#34;&#34;Crops or seeds shared by players on the Greenmarket Board.&#34;&#34;&#34;
+
+    listings: typing.Sequence[PlanetGreenmarketListing] = Aliased(&#34;entries&#34;)
+    refresh_time: UnixDateTime = Aliased(&#34;cur_refresh_end_time&#34;)</code></pre>
+</details>
+<div class="desc"><p>Crops or seeds shared by players on the Greenmarket Board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetGreenmarketBoard.listings"><code class="name">var <span class="ident">listings</span> : Sequence[<a title="genshin.models.planet.market.PlanetGreenmarketListing" href="#genshin.models.planet.market.PlanetGreenmarketListing">PlanetGreenmarketListing</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketBoard.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketBoard.refresh_time"><code class="name">var <span class="ident">refresh_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketListing"><code class="flex name class">
+<span>class <span class="ident">PlanetGreenmarketListing</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetGreenmarketListing(PlanetMarketListing):
+    &#34;&#34;&#34;Crop or seed shared by a player on the Greenmarket Board.&#34;&#34;&#34;
+
+    item: PlanetMarketItem</code></pre>
+</details>
+<div class="desc"><p>Crop or seed shared by a player on the Greenmarket Board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetMarketListing" href="#genshin.models.planet.market.PlanetMarketListing">PlanetMarketListing</a></li>
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetGreenmarketListing.item"><code class="name">var <span class="ident">item</span> : <a title="genshin.models.planet.market.PlanetMarketItem" href="#genshin.models.planet.market.PlanetMarketItem">PlanetMarketItem</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketListing.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="genshin.models.planet.market.PlanetMarketListing" href="#genshin.models.planet.market.PlanetMarketListing">PlanetMarketListing</a></b></code>:
+<ul class="hlist">
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.is_stale" href="#genshin.models.planet.market.PlanetMarketListing.is_stale">is_stale</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.star_code" href="#genshin.models.planet.market.PlanetMarketListing.star_code">star_code</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketType"><code class="flex name class">
+<span>class <span class="ident">PlanetGreenmarketType</span></span>
+<span>(</span><span>value, names=None, *, module=None, qualname=None, type=None, start=1)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetGreenmarketType(str, enum.Enum):
+    &#34;&#34;&#34;Type of items on the Greenmarket Board.&#34;&#34;&#34;
+
+    CROP = &#34;Crop&#34;
+    SEED = &#34;Seed&#34;</code></pre>
+</details>
+<div class="desc"><p>Type of items on the Greenmarket Board.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>builtins.str</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetGreenmarketType.CROP"><code class="name">var <span class="ident">CROP</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetGreenmarketType.SEED"><code class="name">var <span class="ident">SEED</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket"><code class="flex name class">
+<span>class <span class="ident">PlanetMarket</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarket(APIModel):
+    &#34;&#34;&#34;A player&#39;s Starmigo Market.&#34;&#34;&#34;
+
+    player: PlanetMarketPlayer
+    crops: typing.Sequence[PlanetMarketCrop]
+    seeds: typing.Sequence[PlanetMarketItem]
+    goods: typing.Sequence[PlanetMarketGoods]
+    crop_countdown: PlanetMarketCountdown
+    seed_countdown: PlanetMarketCountdown
+    goods_countdown: PlanetMarketCountdown
+    crop_price_from_market_pool: bool
+    star_code: PlanetMarketStarCode = Aliased(&#34;visit_code&#34;)</code></pre>
+</details>
+<div class="desc"><p>A player's Starmigo Market.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarket.crop_countdown"><code class="name">var <span class="ident">crop_countdown</span> : <a title="genshin.models.planet.market.PlanetMarketCountdown" href="#genshin.models.planet.market.PlanetMarketCountdown">PlanetMarketCountdown</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.crop_price_from_market_pool"><code class="name">var <span class="ident">crop_price_from_market_pool</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.crops"><code class="name">var <span class="ident">crops</span> : Sequence[<a title="genshin.models.planet.market.PlanetMarketCrop" href="#genshin.models.planet.market.PlanetMarketCrop">PlanetMarketCrop</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.goods"><code class="name">var <span class="ident">goods</span> : Sequence[<a title="genshin.models.planet.market.PlanetMarketGoods" href="#genshin.models.planet.market.PlanetMarketGoods">PlanetMarketGoods</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.goods_countdown"><code class="name">var <span class="ident">goods_countdown</span> : <a title="genshin.models.planet.market.PlanetMarketCountdown" href="#genshin.models.planet.market.PlanetMarketCountdown">PlanetMarketCountdown</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.player"><code class="name">var <span class="ident">player</span> : <a title="genshin.models.planet.market.PlanetMarketPlayer" href="#genshin.models.planet.market.PlanetMarketPlayer">PlanetMarketPlayer</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.seed_countdown"><code class="name">var <span class="ident">seed_countdown</span> : <a title="genshin.models.planet.market.PlanetMarketCountdown" href="#genshin.models.planet.market.PlanetMarketCountdown">PlanetMarketCountdown</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.seeds"><code class="name">var <span class="ident">seeds</span> : Sequence[<a title="genshin.models.planet.market.PlanetMarketItem" href="#genshin.models.planet.market.PlanetMarketItem">PlanetMarketItem</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarket.star_code"><code class="name">var <span class="ident">star_code</span> : <a title="genshin.models.planet.market.PlanetMarketStarCode" href="#genshin.models.planet.market.PlanetMarketStarCode">PlanetMarketStarCode</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCategory"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketCategory</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketCategory(APIModel, Unique):
+    &#34;&#34;&#34;Category of items on the Shop Board.&#34;&#34;&#34;
+
+    id: int
+    name: str
+    subcategories: typing.Sequence[&#34;PlanetMarketCategory&#34;] = Aliased(&#34;children&#34;)</code></pre>
+</details>
+<div class="desc"><p>Category of items on the Shop Board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketCategory.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCategory.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCategory.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCategory.subcategories"><code class="name">var <span class="ident">subcategories</span> : Sequence[<a title="genshin.models.planet.market.PlanetMarketCategory" href="#genshin.models.planet.market.PlanetMarketCategory">PlanetMarketCategory</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketCountdown</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketCountdown(APIModel):
+    &#34;&#34;&#34;Time until a section of the market refreshes.&#34;&#34;&#34;
+
+    remaining_time: datetime.timedelta = Aliased(&#34;remain_seconds&#34;)
+    last_refresh_time: UnixDateTime = Aliased(&#34;refresh_start_time&#34;)
+    refresh_time: UnixDateTime = Aliased(&#34;refresh_end_time&#34;)
+    logged_in: bool = Aliased(&#34;logged_in_current_slot&#34;)
+    &#34;&#34;&#34;Whether the player has logged into the game since the last refresh.&#34;&#34;&#34;
+
+    @pydantic.field_validator(&#34;remaining_time&#34;, mode=&#34;before&#34;)
+    @classmethod
+    def __parse_remaining_time(cls, value: typing.Union[str, int]) -&gt; datetime.timedelta:
+        return datetime.timedelta(seconds=int(value))</code></pre>
+</details>
+<div class="desc"><p>Time until a section of the market refreshes.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown.last_refresh_time"><code class="name">var <span class="ident">last_refresh_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown.logged_in"><code class="name">var <span class="ident">logged_in</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>Whether the player has logged into the game since the last refresh.</p></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown.refresh_time"><code class="name">var <span class="ident">refresh_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCountdown.remaining_time"><code class="name">var <span class="ident">remaining_time</span> : datetime.timedelta</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCrop"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketCrop</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketCrop(PlanetMarketItem):
+    &#34;&#34;&#34;Crop bought by Today&#39;s Greenmarket.&#34;&#34;&#34;
+
+    price_multiplier: float</code></pre>
+</details>
+<div class="desc"><p>Crop bought by Today's Greenmarket.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetMarketItem" href="#genshin.models.planet.market.PlanetMarketItem">PlanetMarketItem</a></li>
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketCrop.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketCrop.price_multiplier"><code class="name">var <span class="ident">price_multiplier</span> : float</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketGoods"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketGoods</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketGoods(PlanetMarketItem):
+    &#34;&#34;&#34;Item sold in Glenn&#39;s Goods.&#34;&#34;&#34;
+
+    category_id: int = Aliased(&#34;category_l1&#34;)
+    subcategory_id: int = Aliased(&#34;category_l2&#34;)
+    # Name of the subcategory, or of the category when the item has no subcategory (ID 0).
+    category_name: str</code></pre>
+</details>
+<div class="desc"><p>Item sold in Glenn's Goods.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetMarketItem" href="#genshin.models.planet.market.PlanetMarketItem">PlanetMarketItem</a></li>
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketGoods.category_id"><code class="name">var <span class="ident">category_id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketGoods.category_name"><code class="name">var <span class="ident">category_name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketGoods.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketGoods.subcategory_id"><code class="name">var <span class="ident">subcategory_id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketItem"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketItem</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketItem(APIModel, Unique):
+    &#34;&#34;&#34;Item in the Starmigo Market.&#34;&#34;&#34;
+
+    id: int = Aliased(&#34;item_id&#34;)
+    name: str
+    icon: str = Aliased(&#34;icon_url&#34;)
+    price: int</code></pre>
+</details>
+<div class="desc"><p>Item in the Starmigo Market.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetMarketCrop" href="#genshin.models.planet.market.PlanetMarketCrop">PlanetMarketCrop</a></li>
+<li><a title="genshin.models.planet.market.PlanetMarketGoods" href="#genshin.models.planet.market.PlanetMarketGoods">PlanetMarketGoods</a></li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketItem.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketItem.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketItem.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketItem.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketItem.price"><code class="name">var <span class="ident">price</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketListing"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketListing</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketListing(APIModel):
+    &#34;&#34;&#34;Item shared by a player on a market board.&#34;&#34;&#34;
+
+    # Not unique across listings, a post can contain multiple items.
+    post_id: int = Aliased(&#34;publish_id&#34;)
+    publisher: PlanetMarketPlayer
+    star_code: str = Aliased(&#34;visit_code&#34;)
+    &#34;&#34;&#34;Star Code to visit the publisher&#39;s planet, empty if they didn&#39;t share it.&#34;&#34;&#34;
+    is_stale: bool = Aliased(&#34;stale_period&#34;)
+    &#34;&#34;&#34;Whether the item was shared before the last refresh.&#34;&#34;&#34;</code></pre>
+</details>
+<div class="desc"><p>Item shared by a player on a market board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetGreenmarketListing" href="#genshin.models.planet.market.PlanetGreenmarketListing">PlanetGreenmarketListing</a></li>
+<li><a title="genshin.models.planet.market.PlanetShopListing" href="#genshin.models.planet.market.PlanetShopListing">PlanetShopListing</a></li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketListing.is_stale"><code class="name">var <span class="ident">is_stale</span> : bool</code></dt>
+<dd>
+<div class="desc"><p>Whether the item was shared before the last refresh.</p></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketListing.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketListing.post_id"><code class="name">var <span class="ident">post_id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketListing.publisher"><code class="name">var <span class="ident">publisher</span> : <a title="genshin.models.planet.market.PlanetMarketPlayer" href="#genshin.models.planet.market.PlanetMarketPlayer">PlanetMarketPlayer</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketListing.star_code"><code class="name">var <span class="ident">star_code</span> : str</code></dt>
+<dd>
+<div class="desc"><p>Star Code to visit the publisher's planet, empty if they didn't share it.</p></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketOption"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketOption</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketOption(APIModel, Unique):
+    &#34;&#34;&#34;Item the market boards can be filtered by.&#34;&#34;&#34;
+
+    id: int
+    name: str = Aliased(&#34;value&#34;)</code></pre>
+</details>
+<div class="desc"><p>Item the market boards can be filtered by.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+<li><a title="genshin.models.model.Unique" href="../model.html#genshin.models.model.Unique">Unique</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketOption.id"><code class="name">var <span class="ident">id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketOption.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketOption.name"><code class="name">var <span class="ident">name</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketPlayer</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketPlayer(APIModel):
+    &#34;&#34;&#34;Player the market belongs to.&#34;&#34;&#34;
+
+    uid: int
+    nickname: str
+    server: str = Aliased(&#34;region_name&#34;)
+    avatar_id: int
+    icon: str = Aliased(&#34;avatar_url&#34;)</code></pre>
+</details>
+<div class="desc"><p>Player the market belongs to.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.avatar_id"><code class="name">var <span class="ident">avatar_id</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.icon"><code class="name">var <span class="ident">icon</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.nickname"><code class="name">var <span class="ident">nickname</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.server"><code class="name">var <span class="ident">server</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketPlayer.uid"><code class="name">var <span class="ident">uid</span> : int</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketStarCode"><code class="flex name class">
+<span>class <span class="ident">PlanetMarketStarCode</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetMarketStarCode(APIModel):
+    &#34;&#34;&#34;Star Code other players can use to visit the player&#39;s planet.&#34;&#34;&#34;
+
+    available: bool
+    code: str</code></pre>
+</details>
+<div class="desc"><p>Star Code other players can use to visit the player's planet.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetMarketStarCode.available"><code class="name">var <span class="ident">available</span> : bool</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketStarCode.code"><code class="name">var <span class="ident">code</span> : str</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetMarketStarCode.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopBoard"><code class="flex name class">
+<span>class <span class="ident">PlanetShopBoard</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetShopBoard(APIModel):
+    &#34;&#34;&#34;Glenn&#39;s Goods items shared by players on the Shop Board.&#34;&#34;&#34;
+
+    listings: typing.Sequence[PlanetShopListing] = Aliased(&#34;entries&#34;)
+    refresh_time: UnixDateTime = Aliased(&#34;cur_refresh_end_time&#34;)</code></pre>
+</details>
+<div class="desc"><p>Glenn's Goods items shared by players on the Shop Board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetShopBoard.listings"><code class="name">var <span class="ident">listings</span> : Sequence[<a title="genshin.models.planet.market.PlanetShopListing" href="#genshin.models.planet.market.PlanetShopListing">PlanetShopListing</a>]</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopBoard.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopBoard.refresh_time"><code class="name">var <span class="ident">refresh_time</span> : datetime.datetime</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopCategory"><code class="flex name class">
+<span>class <span class="ident">PlanetShopCategory</span></span>
+<span>(</span><span>value, names=None, *, module=None, qualname=None, type=None, start=1)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetShopCategory(enum.IntEnum):
+    &#34;&#34;&#34;Top-level category of items on the Shop Board.&#34;&#34;&#34;
+
+    FURNITURE = 4
+    CLOTHING = 5</code></pre>
+</details>
+<div class="desc"><p>Top-level category of items on the Shop Board.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>enum.IntEnum</li>
+<li>builtins.int</li>
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetShopCategory.CLOTHING"><code class="name">var <span class="ident">CLOTHING</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopCategory.FURNITURE"><code class="name">var <span class="ident">FURNITURE</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopListing"><code class="flex name class">
+<span>class <span class="ident">PlanetShopListing</span></span>
+<span>(</span><span>**data: Any)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class PlanetShopListing(PlanetMarketListing):
+    &#34;&#34;&#34;Item from Glenn&#39;s Goods shared by a player on the Shop Board.&#34;&#34;&#34;
+
+    item: PlanetMarketGoods</code></pre>
+</details>
+<div class="desc"><p>Item from Glenn's Goods shared by a player on the Shop Board.</p>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<code>ValidationError</code>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><code>self</code> is explicitly positional-only to allow <code>self</code> as a field name.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="genshin.models.planet.market.PlanetMarketListing" href="#genshin.models.planet.market.PlanetMarketListing">PlanetMarketListing</a></li>
+<li><a title="genshin.models.model.APIModel" href="../model.html#genshin.models.model.APIModel">APIModel</a></li>
+<li>pydantic.main.BaseModel</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="genshin.models.planet.market.PlanetShopListing.item"><code class="name">var <span class="ident">item</span> : <a title="genshin.models.planet.market.PlanetMarketGoods" href="#genshin.models.planet.market.PlanetMarketGoods">PlanetMarketGoods</a></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="genshin.models.planet.market.PlanetShopListing.model_config"><code class="name">var <span class="ident">model_config</span> : pydantic.config.ConfigDict</code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="genshin.models.planet.market.PlanetMarketListing" href="#genshin.models.planet.market.PlanetMarketListing">PlanetMarketListing</a></b></code>:
+<ul class="hlist">
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.is_stale" href="#genshin.models.planet.market.PlanetMarketListing.is_stale">is_stale</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.star_code" href="#genshin.models.planet.market.PlanetMarketListing.star_code">star_code</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="genshin.models.planet" href="index.html">genshin.models.planet</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetGreenmarketBoard" href="#genshin.models.planet.market.PlanetGreenmarketBoard">PlanetGreenmarketBoard</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketBoard.listings" href="#genshin.models.planet.market.PlanetGreenmarketBoard.listings">listings</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketBoard.model_config" href="#genshin.models.planet.market.PlanetGreenmarketBoard.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketBoard.refresh_time" href="#genshin.models.planet.market.PlanetGreenmarketBoard.refresh_time">refresh_time</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetGreenmarketListing" href="#genshin.models.planet.market.PlanetGreenmarketListing">PlanetGreenmarketListing</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketListing.item" href="#genshin.models.planet.market.PlanetGreenmarketListing.item">item</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketListing.model_config" href="#genshin.models.planet.market.PlanetGreenmarketListing.model_config">model_config</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetGreenmarketType" href="#genshin.models.planet.market.PlanetGreenmarketType">PlanetGreenmarketType</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketType.CROP" href="#genshin.models.planet.market.PlanetGreenmarketType.CROP">CROP</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetGreenmarketType.SEED" href="#genshin.models.planet.market.PlanetGreenmarketType.SEED">SEED</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarket" href="#genshin.models.planet.market.PlanetMarket">PlanetMarket</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarket.crop_countdown" href="#genshin.models.planet.market.PlanetMarket.crop_countdown">crop_countdown</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.crop_price_from_market_pool" href="#genshin.models.planet.market.PlanetMarket.crop_price_from_market_pool">crop_price_from_market_pool</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.crops" href="#genshin.models.planet.market.PlanetMarket.crops">crops</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.goods" href="#genshin.models.planet.market.PlanetMarket.goods">goods</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.goods_countdown" href="#genshin.models.planet.market.PlanetMarket.goods_countdown">goods_countdown</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.model_config" href="#genshin.models.planet.market.PlanetMarket.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.player" href="#genshin.models.planet.market.PlanetMarket.player">player</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.seed_countdown" href="#genshin.models.planet.market.PlanetMarket.seed_countdown">seed_countdown</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.seeds" href="#genshin.models.planet.market.PlanetMarket.seeds">seeds</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarket.star_code" href="#genshin.models.planet.market.PlanetMarket.star_code">star_code</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketCategory" href="#genshin.models.planet.market.PlanetMarketCategory">PlanetMarketCategory</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketCategory.id" href="#genshin.models.planet.market.PlanetMarketCategory.id">id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCategory.model_config" href="#genshin.models.planet.market.PlanetMarketCategory.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCategory.name" href="#genshin.models.planet.market.PlanetMarketCategory.name">name</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCategory.subcategories" href="#genshin.models.planet.market.PlanetMarketCategory.subcategories">subcategories</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketCountdown" href="#genshin.models.planet.market.PlanetMarketCountdown">PlanetMarketCountdown</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketCountdown.last_refresh_time" href="#genshin.models.planet.market.PlanetMarketCountdown.last_refresh_time">last_refresh_time</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCountdown.logged_in" href="#genshin.models.planet.market.PlanetMarketCountdown.logged_in">logged_in</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCountdown.model_config" href="#genshin.models.planet.market.PlanetMarketCountdown.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCountdown.refresh_time" href="#genshin.models.planet.market.PlanetMarketCountdown.refresh_time">refresh_time</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCountdown.remaining_time" href="#genshin.models.planet.market.PlanetMarketCountdown.remaining_time">remaining_time</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketCrop" href="#genshin.models.planet.market.PlanetMarketCrop">PlanetMarketCrop</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketCrop.model_config" href="#genshin.models.planet.market.PlanetMarketCrop.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketCrop.price_multiplier" href="#genshin.models.planet.market.PlanetMarketCrop.price_multiplier">price_multiplier</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketGoods" href="#genshin.models.planet.market.PlanetMarketGoods">PlanetMarketGoods</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketGoods.category_id" href="#genshin.models.planet.market.PlanetMarketGoods.category_id">category_id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketGoods.category_name" href="#genshin.models.planet.market.PlanetMarketGoods.category_name">category_name</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketGoods.model_config" href="#genshin.models.planet.market.PlanetMarketGoods.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketGoods.subcategory_id" href="#genshin.models.planet.market.PlanetMarketGoods.subcategory_id">subcategory_id</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketItem" href="#genshin.models.planet.market.PlanetMarketItem">PlanetMarketItem</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketItem.icon" href="#genshin.models.planet.market.PlanetMarketItem.icon">icon</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketItem.id" href="#genshin.models.planet.market.PlanetMarketItem.id">id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketItem.model_config" href="#genshin.models.planet.market.PlanetMarketItem.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketItem.name" href="#genshin.models.planet.market.PlanetMarketItem.name">name</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketItem.price" href="#genshin.models.planet.market.PlanetMarketItem.price">price</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketListing" href="#genshin.models.planet.market.PlanetMarketListing">PlanetMarketListing</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.is_stale" href="#genshin.models.planet.market.PlanetMarketListing.is_stale">is_stale</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.model_config" href="#genshin.models.planet.market.PlanetMarketListing.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.post_id" href="#genshin.models.planet.market.PlanetMarketListing.post_id">post_id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.publisher" href="#genshin.models.planet.market.PlanetMarketListing.publisher">publisher</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketListing.star_code" href="#genshin.models.planet.market.PlanetMarketListing.star_code">star_code</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketOption" href="#genshin.models.planet.market.PlanetMarketOption">PlanetMarketOption</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketOption.id" href="#genshin.models.planet.market.PlanetMarketOption.id">id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketOption.model_config" href="#genshin.models.planet.market.PlanetMarketOption.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketOption.name" href="#genshin.models.planet.market.PlanetMarketOption.name">name</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketPlayer" href="#genshin.models.planet.market.PlanetMarketPlayer">PlanetMarketPlayer</a></code></h4>
+<ul class="two-column">
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.avatar_id" href="#genshin.models.planet.market.PlanetMarketPlayer.avatar_id">avatar_id</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.icon" href="#genshin.models.planet.market.PlanetMarketPlayer.icon">icon</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.model_config" href="#genshin.models.planet.market.PlanetMarketPlayer.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.nickname" href="#genshin.models.planet.market.PlanetMarketPlayer.nickname">nickname</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.server" href="#genshin.models.planet.market.PlanetMarketPlayer.server">server</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketPlayer.uid" href="#genshin.models.planet.market.PlanetMarketPlayer.uid">uid</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetMarketStarCode" href="#genshin.models.planet.market.PlanetMarketStarCode">PlanetMarketStarCode</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetMarketStarCode.available" href="#genshin.models.planet.market.PlanetMarketStarCode.available">available</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketStarCode.code" href="#genshin.models.planet.market.PlanetMarketStarCode.code">code</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetMarketStarCode.model_config" href="#genshin.models.planet.market.PlanetMarketStarCode.model_config">model_config</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetShopBoard" href="#genshin.models.planet.market.PlanetShopBoard">PlanetShopBoard</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetShopBoard.listings" href="#genshin.models.planet.market.PlanetShopBoard.listings">listings</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetShopBoard.model_config" href="#genshin.models.planet.market.PlanetShopBoard.model_config">model_config</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetShopBoard.refresh_time" href="#genshin.models.planet.market.PlanetShopBoard.refresh_time">refresh_time</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetShopCategory" href="#genshin.models.planet.market.PlanetShopCategory">PlanetShopCategory</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetShopCategory.CLOTHING" href="#genshin.models.planet.market.PlanetShopCategory.CLOTHING">CLOTHING</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetShopCategory.FURNITURE" href="#genshin.models.planet.market.PlanetShopCategory.FURNITURE">FURNITURE</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="genshin.models.planet.market.PlanetShopListing" href="#genshin.models.planet.market.PlanetShopListing">PlanetShopListing</a></code></h4>
+<ul class="">
+<li><code><a title="genshin.models.planet.market.PlanetShopListing.item" href="#genshin.models.planet.market.PlanetShopListing.item">item</a></code></li>
+<li><code><a title="genshin.models.planet.market.PlanetShopListing.model_config" href="#genshin.models.planet.market.PlanetShopListing.model_config">model_config</a></code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>
